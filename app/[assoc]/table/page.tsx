@@ -79,7 +79,9 @@ export default async function TablePage({
   const selected = leagues.find((l) => l.slug === leagueParam) ?? leagues[0];
 
   const [{ data: season }, { data: standings }, { data: matches }] = await Promise.all([
-    supabase.from("seasons").select("name").eq("id", selected.season_id).single(),
+    selected.season_id
+      ? supabase.from("seasons").select("name").eq("id", selected.season_id).single()
+      : Promise.resolve({ data: null }),
     supabase.from("v_standings").select("*").eq("league_id", selected.id),
     supabase
       .from("matches")
