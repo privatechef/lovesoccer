@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* §3a global CSS — verbatim */
+@keyframes ccsUp { from { opacity:0; transform: translateY(5px) } to { opacity:1; transform:none } }
+.ccs-up { animation: ccsUp .42s cubic-bezier(.2,.7,.3,1) both }
+.ccs-row:hover { background:#FBFAF8 !important }
+.ccs-tap { transition: opacity .15s ease, color .15s ease, border-color .15s ease, background .15s ease }
+.ccs-tap:active { opacity:.6 }
+.ccs-clubcard { transition: border-color .16s ease, box-shadow .22s ease, transform .16s ease }
+.ccs-clubcard:hover { border-color:#D4D4D8 !important; box-shadow:0 10px 26px rgba(0,0,0,.08); transform:translateY(-1px) }
+.ccs-clubcard:active { transform:translateY(0) scale(.996) }
+.ccs-clubcard:hover .ccs-clubarrow { background:#0A0A0A; border-color:#0A0A0A }
+.ccs-clubcard:hover .ccs-clubarrow svg { color:#fff !important }
+.ccs-score:hover { color:#E5341F !important }
+.ccs-time:hover  { color:#E5341F !important }
+input.ccs-num::-webkit-outer-spin-button, input.ccs-num::-webkit-inner-spin-button { -webkit-appearance:none; margin:0 }
+.ccs-in { font-size:16px !important; -webkit-appearance:none; appearance:none; transition:border-color .15s ease }
+.ccs-in:focus { border-color:#0A0A0A !important }
+.ccs-seg { transition:background .15s ease, color .15s ease, border-color .15s ease }
+@media (prefers-reduced-motion: reduce){ .ccs-up{ animation:none } }
