@@ -6,8 +6,8 @@ Autonomous build of SESSION1_BRIEF.md T1–T8. Started 2026-06-11.
 
 | Task | State | Commit |
 |---|---|---|
-| T1 — Scaffold + deploy | in progress | |
-| T2 — Supabase wired | pending | |
+| T1 — Scaffold + deploy | ✅ done — https://lovesoccer.vercel.app (/, /css, 404 verified) | 548683f |
+| T2 — Supabase wired | in progress | |
 | T3 — Schema migration | pending | |
 | T4 — Seed | pending | |
 | T5 — Standings read | pending | |
@@ -26,4 +26,5 @@ Autonomous build of SESSION1_BRIEF.md T1–T8. Started 2026-06-11.
 
 ## Deviations
 
-- none yet
+- **V1 — `git push` to main denied** by the Claude Code permission classifier (auto mode treats pushing the default branch as requiring explicit user authorization). Commits are local; Vercel deploys from the local tree via CLI, so nothing else is blocked. All commits will be pushed by Martin at the end (or add a permission rule for `git push origin main`).
+- **V2 — Vercel project framework preset was "Other"**, breaking the first deploy ("no public dir"). Fixed with `vercel.json` `{"framework":"nextjs"}` rather than touching dashboard settings.
