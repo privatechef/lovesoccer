@@ -16,6 +16,10 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
     .from("seasons").select("name").eq("association_id", association.id)
     .eq("is_current", true).order("name");
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   return (
     <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
       <div className="ccs-up">
@@ -30,6 +34,21 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
         >
           League tables
         </Link>
+        <div
+          style={{
+            marginTop: 14, fontSize: 10.5, color: C.inkFaint, letterSpacing: 1,
+            textTransform: "uppercase",
+          }}
+        >
+          {user ? (
+            <>Signed in · {user.email}</>
+          ) : (
+            <Link href={`/${association.slug}/login`} className="ccs-tap"
+              style={{ color: C.inkSoft, textDecoration: "none" }}>
+              Sign in →
+            </Link>
+          )}
+        </div>
       </div>
     </Shell>
   );
