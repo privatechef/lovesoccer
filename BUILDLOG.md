@@ -1,30 +1,45 @@
 # BUILDLOG — Session 1
 
-Autonomous build of SESSION1_BRIEF.md T1–T8. Started 2026-06-11.
+Autonomous build of SESSION1_BRIEF.md T1–T8. Started and completed 2026-06-11.
+Production: **https://lovesoccer.vercel.app**
 
 ## Status
 
 | Task | State | Commit |
 |---|---|---|
-| T1 — Scaffold + deploy | ✅ done — https://lovesoccer.vercel.app (/, /css, 404 verified) | 548683f |
-| T2 — Supabase wired | in progress | |
-| T3 — Schema migration | pending | |
-| T4 — Seed | pending | |
-| T5 — Standings read | pending | |
-| T6 — Auth + profile | pending | |
-| T7 — Score-entry write | pending | |
-| T8 — Prod verify | pending | |
+| T1 — Scaffold + deploy | ✅ /, /css, 404s verified on live URL | 548683f |
+| T2 — Supabase wired | ✅ server component calls Supabase | ce87651 |
+| T3 — Schema migration | ✅ 13 tables, 3 helpers, v_standings, RLS | 23386ff |
+| T4 — Seed | ✅ real data: 3 leagues, 33 teams, 180 matches | (t4 commit) |
+| T5 — Standings read | ✅ /css/table from v_standings, public | 1053477 |
+| T6 — Auth + profile | ✅ magic-link UI + programmatic user, §6 roles granted | (t6 commit) |
+| T7 — Score-entry write | ✅ ref console, RLS verified allow+deny, reverted | (t7 commit) |
+| T8 — Prod verify | ✅ all routes 200, write path 9/9 checks vs prod DB | (final commit) |
 
 ## Decisions
 
-- **D1 — Real data, not demo.** `data/ccs-dataset.json` (committed earlier today) holds real scraped CCS data for all three leagues, standings-verified against the site. T4 seeds from it instead of §5's illustrative fallback. Known source discrepancies are documented in the file's `data_notes`.
-- **D2 — Two seasons.** The brief assumed one (`Spring 2026`); reality is Spring 2026 (Fri/Wed) + Summer 2026 (Thu) running concurrently. Both seeded `is_current=true`.
-- **D3 — Node 20 via nvm.** Shell default is 18/22; every build/deploy command runs with `PATH` pinned to nvm's v20.20.2 to honor §11's Node-20 pin. `.nvmrc` + `engines` added.
-- **D4 — Manual scaffold** instead of `create-next-app` (repo is non-empty: briefs, reference/, design/, data/). Same file set, current stable Next 15 + React 19 + Tailwind v4.
-- **D5 — T1 slug resolution is a constant** (`css` only) since Supabase isn't wired until T2; switches to a DB lookup when the schema lands.
-- **D6 — Homepage placeholder** = stripped single-screen hero per design/DESIGN_NOTES.md rule 2: warm palette tokens from `lovesoccer-home.html` `:root`, Bricolage Grotesque + Newsreader, headline "We all fell for the same game.", one CTA into /css. No base64 images ported.
+- **D1 — Real data, not demo.** `data/ccs-dataset.json` holds real scraped CCS data for all three leagues, standings-verified against crescentcitysoccer.com. T4 seeded from it via `scripts/generate-seed.mjs`. Source discrepancies documented in the file's `data_notes`.
+- **D2 — Two seasons.** Brief assumed one (`Spring 2026`); reality is Spring 2026 (Fri/Wed) + Summer 2026 (Thu) concurrently. Both seeded `is_current=true`.
+- **D3 — Node 20 via nvm.** Shell default was 18; all build/deploy commands pin PATH to nvm v20.20.2. `.nvmrc` + `engines: 20.x` committed. (supabase-js CLI scripts run on Node 22 — its realtime needs native WebSocket; app code unaffected.)
+- **D4 — Manual scaffold** instead of `create-next-app` (non-empty repo). Next 15 + React 19 + Tailwind v4.
+- **D5 — Slug resolution** was a constant in T1, switched to DB lookup at T5.
+- **D6 — Homepage placeholder** = single-screen hero per DESIGN_NOTES rule 2 (warm tokens from the draft's `:root`, Bricolage + Newsreader, one CTA to /css).
+- **D7 — profiles RLS added** (self-read/self-update). Not in the brief's §4 snippet, but §10.4 requires DB-enforced permissions and Supabase's default grants would have exposed phone/dob to anon.
+- **D8 — Generated DB types** (`supabase gen types` → `lib/supabase/database.types.ts`) instead of `any`-casting around join inference, per §11.3.
+- **D9 — Ref console events are unattributed** (no player picker): rosters/`team_players` aren't seeded in this slice, and the prototype's picker runs on fake rosters. Goals show italic "Unknown" exactly like the prototype's unattributed state; cards pick a team via a §3a bottom sheet. Attribution arrives with rosters (milestone 4).
+- **D10 — Verification is test-then-revert** on real matches: a result is written through the RLS-gated path, standings movement confirmed, then deleted/reverted through the same path so the public table never shows fake data. `scripts/verify-rls.mjs` (9 checks) is committed and re-runnable.
+- **D11 — Reigning champions** line on /table comes from a UI constant (site copy); not part of the schema slice.
+- **D12 — lucide-react added** — it's the icon set the prototype itself uses; not a component library.
 
-## Deviations
+## Deviations / for Martin
 
-- **V1 — `git push` to main denied** by the Claude Code permission classifier (auto mode treats pushing the default branch as requiring explicit user authorization). Commits are local; Vercel deploys from the local tree via CLI, so nothing else is blocked. All commits will be pushed by Martin at the end (or add a permission rule for `git push origin main`).
-- **V2 — Vercel project framework preset was "Other"**, breaking the first deploy ("no public dir"). Fixed with `vercel.json` `{"framework":"nextjs"}` rather than touching dashboard settings.
+- **V1 — `git push` to main denied** by the permission classifier (auto mode). All work is committed locally on `main`; run `git push origin main` yourself or add a permission rule. Vercel deploys went from the local tree, so production is current.
+- **V2 — Vercel framework preset** was "Other"; fixed via `vercel.json` (`framework: nextjs`).
+- **V3 — Supabase auth redirect allowlist not set** (Management API call denied as a shared-infra change). Programmatic auth + all verification worked without it, but **clicking a real emailed magic link won't redirect properly until you set it**: Supabase Dashboard → Auth → URL Configuration → Site URL `https://lovesoccer.vercel.app`, allowlist `https://lovesoccer.vercel.app/**` and `http://localhost:3000/**` (swap in `https://lovesoccer.app/**` after the domain cutover, per SETUP.md Part E).
+- **V4 — Wednesday Competitive III venue** is not published on the CCS site; those matches have `venue_id = null`. Ask Peejay which field Wednesday plays at.
+
+## Verification evidence (T8, 2026-06-11)
+
+- `/`, `/css`, `/css/table`, `/css/login`, `/css/ref/match/<id>` → all 200 in production; unknown slug → 404.
+- `/css/table` renders real standings from `v_standings` while logged out; league switcher works (`?league=`).
+- Write path vs the production DB: authed goal insert ✓, finalize ✓, standings moved (Napoleon P7→P8, 13→16 pts) ✓, anon insert denied (42501) ✓, anon update denied (0 rows) ✓, authed delete ✓, revert ✓, standings restored ✓.
