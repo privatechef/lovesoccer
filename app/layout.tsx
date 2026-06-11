@@ -5,6 +5,7 @@ import "./globals.css";
 const jb = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-mono",
   display: "swap",
 });
 const bricolage = Bricolage_Grotesque({
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${newsreader.variable} ${jb.variable}`}>
       <body className={jb.className}>{children}</body>
     </html>
   );
