@@ -13,7 +13,10 @@ import { deleteEvent, finishMatch, logEvent } from "./actions";
 
 const GAME_LEN = 90;
 
-type EventRow = { id: string; type: "goal" | "yellow" | "red"; team_id: string | null; minute: number | null };
+type EventRow = {
+  id: string; type: "goal" | "yellow" | "red"; team_id: string | null;
+  minute: number | null; player_name: string | null;
+};
 type Team = { id: string; name: string };
 
 function CardChip({ color }: { color: "Y" | "R" }) {
@@ -35,11 +38,13 @@ export function RefConsole({
   assoc,
   match,
   initialEvents,
+  rosters,
   signedIn,
 }: {
   assoc: string;
   match: { id: string; status: string; matchweek: number | null; venue: string | null; home: Team; away: Team };
   initialEvents: EventRow[];
+  rosters: Record<string, string[]>;
   signedIn: boolean;
 }) {
   const router = useRouter();
@@ -48,6 +53,7 @@ export function RefConsole({
   const [running, setRunning] = useState(false);
   const [recordMinutes, setRecordMinutes] = useState(true);
   const [cardPicker, setCardPicker] = useState<null | { color: "Y" | "R" }>(null);
+  const [goalPicker, setGoalPicker] = useState<null | { team: Team }>(null);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
@@ -77,8 +83,13 @@ export function RefConsole({
     });
   };
 
-  const addEvent = (type: "goal" | "yellow" | "red", teamId: string) =>
-    run(() => logEvent(assoc, match.id, type, teamId, recordMinutes && sec > 0 ? minute : null));
+  const addEvent = (type: "goal" | "yellow" | "red", teamId: string, playerName: string | null = null) =>
+    run(() => logEvent(assoc, match.id, type, teamId, recordMinutes && sec > 0 ? minute : null, playerName));
+  const tapGoal = (team: Team) => {
+    // Roster present → pick the scorer (prototype flow); else log unattributed.
+    if ((rosters[team.id] ?? []).length > 0) setGoalPicker({ team });
+    else addEvent("goal", team.id);
+  };
   const undoLastGoal = (teamId: string) => {
     const last = [...goals].reverse().find((g) => g.team_id === teamId);
     if (last) run(() => deleteEvent(assoc, match.id, last.id));
@@ -256,7 +267,7 @@ export function RefConsole({
             >
               {g}
             </div>
-            <button onClick={() => addEvent("goal", team.id)} disabled={pending} className="ccs-tap" style={pill}>
+            <button onClick={() => tapGoal(team)} disabled={pending} className="ccs-tap" style={pill}>
               <Plus size={15} /> Goal
             </button>
             <div style={{ height: 16, marginTop: 6 }}>
@@ -286,6 +297,57 @@ export function RefConsole({
           <CardChip color="R" /> Red
         </button>
       </div>
+
+      {/* scorer picker sheet — roster + unattributed fallback */}
+      {goalPicker && (
+        <div
+          onClick={() => setGoalPicker(null)}
+          style={{ position: "fixed", inset: 0, background: "rgba(10,10,10,0.32)", zIndex: 50, display: "flex", alignItems: "flex-end" }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto w-full"
+            style={{
+              maxWidth: 600, background: "#fff", borderRadius: "22px 22px 0 0",
+              padding: "10px 18px 28px", maxHeight: "70vh", overflowY: "auto",
+            }}
+          >
+            <div style={{ width: 38, height: 4, borderRadius: 4, background: C.cut, margin: "6px auto 16px" }} />
+            <div style={{ ...eyebrow, marginBottom: 10 }}>Goal · {goalPicker.team.name} — who scored?</div>
+            {(rosters[goalPicker.team.id] ?? []).map((name) => (
+              <button
+                key={name}
+                onClick={() => {
+                  addEvent("goal", goalPicker.team.id, name);
+                  setGoalPicker(null);
+                }}
+                className="ccs-tap flex items-center justify-between w-full"
+                style={{
+                  background: "#fff", border: "1px solid " + C.line, borderRadius: 11, cursor: "pointer",
+                  textAlign: "left", padding: "12px 14px", marginBottom: 8,
+                }}
+              >
+                <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 14.5, color: C.ink }}>{name}</span>
+                <GoalDot />
+              </button>
+            ))}
+            <button
+              onClick={() => {
+                addEvent("goal", goalPicker.team.id, null);
+                setGoalPicker(null);
+              }}
+              className="ccs-tap w-full"
+              style={{
+                background: "#FAFAF7", border: "1px solid " + C.line, borderRadius: 11, cursor: "pointer",
+                textAlign: "center", padding: "12px 14px", fontFamily: F.body, fontWeight: 600,
+                fontSize: 13, color: C.inkFaint, fontStyle: "italic",
+              }}
+            >
+              Unknown — set scorer later
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* team picker sheet for cards */}
       {cardPicker && (
@@ -351,11 +413,15 @@ export function RefConsole({
                   <span
                     style={{
                       fontFamily: F.display, fontWeight: 500, fontSize: 14,
-                      fontStyle: e.type === "goal" ? "italic" : "normal",
-                      color: e.type === "goal" ? C.inkFaint : C.ink,
+                      fontStyle: e.type === "goal" && !e.player_name ? "italic" : "normal",
+                      color: e.type === "goal" && !e.player_name ? C.inkFaint : C.ink,
                     }}
                   >
-                    {e.type === "goal" ? "Unknown" : e.type === "red" ? "Red card" : "Yellow card"}
+                    {e.type === "goal"
+                      ? e.player_name || "Unknown"
+                      : e.type === "red"
+                      ? "Red card"
+                      : "Yellow card"}
                   </span>
                   <span style={{ fontSize: 12, color: C.inkFaint }}> · {teamName(e.team_id)}</span>
                 </span>

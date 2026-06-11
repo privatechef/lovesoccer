@@ -14,7 +14,8 @@ export async function logEvent(
   matchId: string,
   type: "goal" | "yellow" | "red",
   teamId: string,
-  minute: number | null
+  minute: number | null,
+  playerName: string | null = null
 ): Promise<Result> {
   const supabase = await createClient();
   const {
@@ -25,6 +26,7 @@ export async function logEvent(
     type,
     team_id: teamId,
     minute,
+    player_name: playerName,
     created_by: user?.id ?? null,
   });
   if (error) return { ok: false, error: error.message };

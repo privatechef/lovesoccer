@@ -28,18 +28,30 @@ export default async function RefMatchPage({
     .single();
   if (!match || match.league.association_id !== association.id) notFound();
 
-  const { data: events } = await supabase
-    .from("match_events")
-    .select("id, type, team_id, minute, created_at")
-    .eq("match_id", id)
-    .order("created_at", { ascending: true });
+  const [{ data: events }, { data: roster }] = await Promise.all([
+    supabase
+      .from("match_events")
+      .select("id, type, team_id, minute, player_name, created_at")
+      .eq("match_id", id)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("team_players")
+      .select("team_id, display_name")
+      .in("team_id", [match.home.id, match.away.id])
+      .order("display_name"),
+  ]);
 
   // matches_events.type is constrained by a DB check, not an enum — narrow here.
   const eventRows = (events ?? [])
     .filter((e): e is typeof e & { type: "goal" | "yellow" | "red" } =>
       e.type === "goal" || e.type === "yellow" || e.type === "red"
     )
-    .map(({ id, type, team_id, minute }) => ({ id, type, team_id, minute }));
+    .map(({ id, type, team_id, minute, player_name }) => ({ id, type, team_id, minute, player_name }));
+
+  const rosters: Record<string, string[]> = {};
+  for (const p of roster ?? []) {
+    (rosters[p.team_id] = rosters[p.team_id] ?? []).push(p.display_name);
+  }
 
   const {
     data: { user },
@@ -58,6 +70,7 @@ export default async function RefMatchPage({
           away: match.away,
         }}
         initialEvents={eventRows}
+        rosters={rosters}
         signedIn={!!user}
       />
     </Shell>
