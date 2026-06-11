@@ -7,7 +7,7 @@
 - **C3** — team pages `/css/teams/[id]` (position, form, results, next match, roster) linked from table + match pages; managers edit rosters inline (migration `0007` `tp_manager_write`). 8/8 checks; Friedman's 22 names intact.
 - **C4** — role-aware member home per II.4: my-team header, next-match row + RSVP panel, referee strip (yours/open counts), manager strips (join requests, results desk). Anon home unchanged. Verified live with a session cookie.
 - **C5 — data refresh diff (site rescraped same evening):** 11 newly-final results applied via the manager's RLS-gated path — Friday: Zinnia 3-9 Dareelis, Jerusalem 4-2 Napoleon (both ex-"postponed" MW8), Napoleon 1-4 Swamp Chickens, Dareelis 7-4 Motagua, Friedman 1-4 Charleville (inferred from both standings rows; absent from the schedule display); Thursday: all six previously-"postponed" games were played late (Grey Iguanas 3-2 L90s, Boca 6-3 Muchachas, Muchachas 6-3 GV, Carli 1-6 L90s, Boca 4-3 Shiesty, St.Ann 0-5 Grey Iguanas). Wednesday: no changes (June 10 still unscored). Post-refresh, every team's GP+Pts matches the site exactly; dataset json updated with new notes. **Lesson recorded:** "no score + standings exclude it" can mean late entry, not postponement.
-- **C6** — pending below.
+- **C6** — migration `0008`: `clubs` (+ `teams.club_id`) and `follows` tables with RLS (public-read clubs / manager write; self-only follows), `match_events` check widened to `own_goal`/`assist`. Schema only, verified reachable + anon-write denied.
 
 ## Session 3 (2026-06-11) — B1–B7: projections, RSVP, join pipeline, roster, ref pickup
 

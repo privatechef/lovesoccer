@@ -96,6 +96,78 @@ export type Database = {
         }
         Relationships: []
       }
+      clubs: {
+        Row: {
+          association_id: string
+          city: string | null
+          crest_url: string | null
+          founded: number | null
+          id: string
+          name: string
+        }
+        Insert: {
+          association_id: string
+          city?: string | null
+          crest_url?: string | null
+          founded?: number | null
+          id?: string
+          name: string
+        }
+        Update: {
+          association_id?: string
+          city?: string | null
+          crest_url?: string | null
+          founded?: number | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clubs_association_id_fkey"
+            columns: ["association_id"]
+            isOneToOne: false
+            referencedRelation: "associations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      follows: {
+        Row: {
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follows_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follows_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "v_standings"
+            referencedColumns: ["team_id"]
+          },
+          {
+            foreignKeyName: "follows_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leagues: {
         Row: {
           age_min: number | null
@@ -605,24 +677,34 @@ export type Database = {
       }
       teams: {
         Row: {
+          club_id: string | null
           crest_url: string | null
           id: string
           league_id: string
           name: string
         }
         Insert: {
+          club_id?: string | null
           crest_url?: string | null
           id?: string
           league_id: string
           name: string
         }
         Update: {
+          club_id?: string | null
           crest_url?: string | null
           id?: string
           league_id?: string
           name?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "teams_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "teams_league_id_fkey"
             columns: ["league_id"]
