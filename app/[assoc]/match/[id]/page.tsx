@@ -289,7 +289,11 @@ export default async function MatchPage({
                 >
                   {e.minute == null ? <span style={{ color: C.cut }}>–</span> : e.minute + "'"}
                 </span>
-                {e.type === "goal" ? <GoalDot /> : <CardChip color={e.type === "red" ? "R" : "Y"} />}
+                {e.type === "goal" || e.type === "own_goal" ? (
+                  <GoalDot />
+                ) : (
+                  <CardChip color={e.type === "red" ? "R" : "Y"} />
+                )}
                 <span style={{ minWidth: 0 }}>
                   <span
                     style={{
@@ -300,6 +304,8 @@ export default async function MatchPage({
                   >
                     {e.type === "goal"
                       ? e.player_name || "Unknown"
+                      : e.type === "own_goal"
+                      ? "Own goal"
                       : `${e.player_name ? e.player_name + " · " : ""}${e.type === "red" ? "Red card" : "Yellow card"}`}
                   </span>
                   <span style={{ fontSize: 12, color: C.inkFaint }}> · {teamName(e.team_id)}</span>

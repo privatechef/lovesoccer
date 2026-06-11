@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus } from "lucide-react";
 import { AMBER, C, F } from "@/lib/design";
-import { deleteEvent, finishMatch, logEvent } from "./actions";
+import { deleteEvent, finishMatch, logEvent, updateEventMinute } from "./actions";
 
 // Ported from the prototype's LiveRefView (reference/CrescentCityLeague.jsx §3a).
 // Data source swapped to match_events server actions; player attribution waits
@@ -14,7 +14,7 @@ import { deleteEvent, finishMatch, logEvent } from "./actions";
 const GAME_LEN = 90;
 
 type EventRow = {
-  id: string; type: "goal" | "yellow" | "red"; team_id: string | null;
+  id: string; type: "goal" | "own_goal" | "yellow" | "red"; team_id: string | null;
   minute: number | null; player_name: string | null;
 };
 type Team = { id: string; name: string };
@@ -57,6 +57,7 @@ export function RefConsole({
   const [recordMinutes, setRecordMinutes] = useState(true);
   const [cardPicker, setCardPicker] = useState<null | { color: "Y" | "R" }>(null);
   const [goalPicker, setGoalPicker] = useState<null | { team: Team }>(null);
+  const [minuteEdit, setMinuteEdit] = useState<null | { id: string; value: string }>(null);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
@@ -72,8 +73,14 @@ export function RefConsole({
 
   const events = initialEvents;
   const goals = events.filter((e) => e.type === "goal");
-  const hg = goals.filter((g) => g.team_id === match.home.id).length;
-  const ag = goals.filter((g) => g.team_id === match.away.id).length;
+  const ownGoals = events.filter((e) => e.type === "own_goal");
+  // an own goal is recorded against the offending team and credits the other side
+  const hg =
+    goals.filter((g) => g.team_id === match.home.id).length +
+    ownGoals.filter((g) => g.team_id === match.away.id).length;
+  const ag =
+    goals.filter((g) => g.team_id === match.away.id).length +
+    ownGoals.filter((g) => g.team_id === match.home.id).length;
   const teamName = (id: string | null) =>
     id === match.home.id ? match.home.name : id === match.away.id ? match.away.name : "";
 
@@ -86,13 +93,14 @@ export function RefConsole({
     });
   };
 
-  const addEvent = (type: "goal" | "yellow" | "red", teamId: string, playerName: string | null = null) =>
+  const addEvent = (
+    type: "goal" | "own_goal" | "yellow" | "red",
+    teamId: string,
+    playerName: string | null = null
+  ) =>
     run(() => logEvent(assoc, match.id, type, teamId, recordMinutes && sec > 0 ? minute : null, playerName));
-  const tapGoal = (team: Team) => {
-    // Roster present → pick the scorer (prototype flow); else log unattributed.
-    if ((rosters[team.id] ?? []).length > 0) setGoalPicker({ team });
-    else addEvent("goal", team.id);
-  };
+  // sheet always opens: roster names (if any) + Unknown + own-goal
+  const tapGoal = (team: Team) => setGoalPicker({ team });
   const undoLastGoal = (teamId: string) => {
     const last = [...goals].reverse().find((g) => g.team_id === teamId);
     if (last) run(() => deleteEvent(assoc, match.id, last.id));
@@ -356,6 +364,23 @@ export function RefConsole({
             >
               Unknown — set scorer later
             </button>
+            <button
+              onClick={() => {
+                // recorded against the OTHER team; credits goalPicker.team
+                const offender =
+                  goalPicker.team.id === match.home.id ? match.away : match.home;
+                addEvent("own_goal", offender.id, null);
+                setGoalPicker(null);
+              }}
+              className="ccs-tap w-full"
+              style={{
+                marginTop: 8, background: "#FAFAF7", border: "1px solid " + C.line, borderRadius: 11,
+                cursor: "pointer", textAlign: "center", padding: "12px 14px", fontFamily: F.body,
+                fontWeight: 600, fontSize: 13, color: C.inkSoft,
+              }}
+            >
+              Own goal by {goalPicker.team.id === match.home.id ? match.away.name : match.home.name}
+            </button>
           </div>
         </div>
       )}
@@ -411,15 +436,47 @@ export function RefConsole({
               style={{ padding: "11px 2px", borderBottom: "1px solid " + C.lineSoft }}
             >
               <span className="flex items-center" style={{ gap: 11, minWidth: 0 }}>
-                <span
-                  style={{
-                    fontFamily: F.display, fontWeight: 700, fontSize: 13.5, color: C.inkSoft,
-                    fontVariantNumeric: "tabular-nums", width: 26, flexShrink: 0,
-                  }}
-                >
-                  {e.minute == null ? <span style={{ color: C.cut }}>–</span> : e.minute + "'"}
-                </span>
-                {e.type === "goal" ? <GoalDot /> : <CardChip color={e.type === "red" ? "R" : "Y"} />}
+                {minuteEdit?.id === e.id ? (
+                  <input
+                    className="ccs-num"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={120}
+                    autoFocus
+                    value={minuteEdit.value}
+                    onChange={(ev) => setMinuteEdit({ id: e.id, value: ev.target.value })}
+                    onBlur={() => {
+                      const v = minuteEdit.value === "" ? null : Math.max(0, Math.min(120, parseInt(minuteEdit.value, 10) || 0));
+                      setMinuteEdit(null);
+                      if (v !== e.minute) run(() => updateEventMinute(assoc, match.id, e.id, v));
+                    }}
+                    onKeyDown={(ev) => ev.key === "Enter" && (ev.target as HTMLInputElement).blur()}
+                    style={{
+                      width: 26, flexShrink: 0, textAlign: "left", border: "none",
+                      borderBottom: `1.5px solid ${C.ink}`, background: "transparent", color: C.ink,
+                      fontFamily: F.display, fontWeight: 700, fontSize: 13.5, outline: "none",
+                      fontVariantNumeric: "tabular-nums", padding: 0,
+                    }}
+                  />
+                ) : (
+                  <button
+                    onClick={() => setMinuteEdit({ id: e.id, value: e.minute == null ? "" : String(e.minute) })}
+                    className="ccs-tap ccs-time"
+                    style={{
+                      background: "none", border: "none", cursor: "pointer", padding: 0,
+                      fontFamily: F.display, fontWeight: 700, fontSize: 13.5, color: C.inkSoft,
+                      fontVariantNumeric: "tabular-nums", width: 26, flexShrink: 0, textAlign: "left",
+                    }}
+                  >
+                    {e.minute == null ? <span style={{ color: C.cut }}>–</span> : e.minute + "'"}
+                  </button>
+                )}
+                {e.type === "goal" || e.type === "own_goal" ? (
+                  <GoalDot />
+                ) : (
+                  <CardChip color={e.type === "red" ? "R" : "Y"} />
+                )}
                 <span style={{ minWidth: 0 }}>
                   <span
                     style={{
@@ -430,6 +487,8 @@ export function RefConsole({
                   >
                     {e.type === "goal"
                       ? e.player_name || "Unknown"
+                      : e.type === "own_goal"
+                      ? "Own goal"
                       : e.type === "red"
                       ? "Red card"
                       : "Yellow card"}

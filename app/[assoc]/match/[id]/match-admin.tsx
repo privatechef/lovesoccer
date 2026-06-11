@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { C, F } from "@/lib/design";
-import { setMatchDetails } from "./actions";
+import { setMatchDetails, setMatchStatus } from "./actions";
 
 // Milestone 6 — organizer panel: assign the venue and kickoff.
 export function MatchAdmin({
@@ -108,6 +108,42 @@ export function MatchAdmin({
         >
           Close
         </button>
+      </div>
+
+      {/* status controls — postpone / forfeit / restore (blocked once final) */}
+      <div
+        className="flex"
+        style={{ gap: 8, marginTop: 12, paddingTop: 12, borderTop: `1px solid ${C.lineSoft}`, flexWrap: "wrap" }}
+      >
+        {(
+          [
+            ["postponed", "Postpone"],
+            ["forfeit_home", "Forfeit · home 3–0"],
+            ["forfeit_away", "Forfeit · away 3–0"],
+            ["scheduled", "Back to scheduled"],
+          ] as const
+        ).map(([action, label]) => (
+          <button
+            key={action}
+            onClick={() => {
+              setError(null);
+              startTransition(async () => {
+                const r = await setMatchStatus(assoc, matchId, action);
+                if (!r.ok) setError(r.error ?? "Something went wrong");
+              });
+            }}
+            disabled={pending}
+            className="ccs-tap"
+            style={{
+              background: "#fff", color: action.startsWith("forfeit") ? C.loss : C.inkSoft,
+              border: `1px solid ${C.line}`, cursor: "pointer", fontFamily: F.body,
+              fontWeight: 600, fontSize: 12, padding: "8px 12px", borderRadius: 9,
+              opacity: pending ? 0.6 : 1,
+            }}
+          >
+            {label}
+          </button>
+        ))}
       </div>
       {error && <div style={{ marginTop: 8, fontSize: 12, color: C.loss }}>{error}</div>}
     </div>

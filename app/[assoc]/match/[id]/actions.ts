@@ -63,6 +63,30 @@ export async function setMatchDetails(
   return { ok: true };
 }
 
+// D5 — organizer marks a match postponed / forfeit / back to scheduled.
+// Forfeit is an official 3-0 style result and counts in v_standings (0014).
+export async function setMatchStatus(
+  assoc: string,
+  matchId: string,
+  action: "postponed" | "forfeit_home" | "forfeit_away" | "scheduled"
+): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const patch =
+    action === "forfeit_home"
+      ? { status: "forfeit", home_score: 3, away_score: 0, result_status: "confirmed" }
+      : action === "forfeit_away"
+      ? { status: "forfeit", home_score: 0, away_score: 3, result_status: "confirmed" }
+      : { status: action, home_score: null, away_score: null, result_status: "pending", submitted_by: null, confirmed_by: null };
+  const { data, error } = await supabase
+    .from("matches").update(patch).eq("id", matchId).neq("status", "final").select("id");
+  if (error) return { ok: false, error: error.message };
+  if (!data || data.length === 0) return { ok: false, error: "Not permitted (or already final)" };
+  revalidatePath(`/${assoc}/match/${matchId}`);
+  revalidatePath(`/${assoc}/table`);
+  revalidatePath(`/${assoc}/fixtures`);
+  return { ok: true };
+}
+
 export async function disputeResult(
   assoc: string,
   matchId: string

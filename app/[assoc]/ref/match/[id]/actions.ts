@@ -12,7 +12,7 @@ type Result = { ok: true } | { ok: false; error: string };
 export async function logEvent(
   assoc: string,
   matchId: string,
-  type: "goal" | "yellow" | "red",
+  type: "goal" | "own_goal" | "yellow" | "red",
   teamId: string,
   minute: number | null,
   playerName: string | null = null
@@ -30,6 +30,21 @@ export async function logEvent(
     created_by: user?.id ?? null,
   });
   if (error) return { ok: false, error: error.message };
+  revalidatePath(`/${assoc}/ref/match/${matchId}`);
+  return { ok: true };
+}
+
+export async function updateEventMinute(
+  assoc: string,
+  matchId: string,
+  eventId: string,
+  minute: number | null
+): Promise<Result> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("match_events").update({ minute }).eq("id", eventId).select("id");
+  if (error) return { ok: false, error: error.message };
+  if (!data || data.length === 0) return { ok: false, error: "Not permitted" };
   revalidatePath(`/${assoc}/ref/match/${matchId}`);
   return { ok: true };
 }
