@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "./shell";
+import { MakeHome } from "./make-home";
 
 export default async function AssocHome({ params }: { params: Promise<{ assoc: string }> }) {
   const { assoc } = await params;
@@ -20,6 +21,22 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
     data: { user },
   } = await supabase.auth.getUser();
 
+  // II.4 — offer "make this my home" the first time a member lands here.
+  let offerHome = false;
+  if (user) {
+    const [{ data: profile }, { data: membership }] = await Promise.all([
+      supabase.from("profiles").select("default_association").eq("id", user.id).single(),
+      supabase
+        .from("association_members")
+        .select("user_id")
+        .eq("association_id", association.id)
+        .eq("user_id", user.id)
+        .eq("status", "active")
+        .maybeSingle(),
+    ]);
+    offerHome = !!membership && !profile?.default_association;
+  }
+
   return (
     <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
       <div className="ccs-up">
@@ -34,6 +51,9 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
         >
           League tables
         </Link>
+        {offerHome && (
+          <MakeHome assocId={association.id} slug={association.slug} name={association.name} />
+        )}
         <div
           style={{
             marginTop: 14, fontSize: 10.5, color: C.inkFaint, letterSpacing: 1,
@@ -43,7 +63,7 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
           {user ? (
             <>Signed in · {user.email}</>
           ) : (
-            <Link href={`/${association.slug}/login`} className="ccs-tap"
+            <Link href={`/login?next=/${association.slug}`} className="ccs-tap"
               style={{ color: C.inkSoft, textDecoration: "none" }}>
               Sign in →
             </Link>

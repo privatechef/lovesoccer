@@ -302,11 +302,67 @@ export type Database = {
           },
         ]
       }
+      membership_requests: {
+        Row: {
+          association_id: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          message: string | null
+          player_id: string
+          status: string
+        }
+        Insert: {
+          association_id: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          message?: string | null
+          player_id: string
+          status?: string
+        }
+        Update: {
+          association_id?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          message?: string | null
+          player_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "membership_requests_association_id_fkey"
+            columns: ["association_id"]
+            isOneToOne: false
+            referencedRelation: "associations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "membership_requests_decided_by_fkey"
+            columns: ["decided_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "membership_requests_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
           country: string | null
           created_at: string
+          default_association: string | null
           dob: string | null
           foot: string | null
           id: string
@@ -318,6 +374,7 @@ export type Database = {
           avatar_url?: string | null
           country?: string | null
           created_at?: string
+          default_association?: string | null
           dob?: string | null
           foot?: string | null
           id: string
@@ -329,6 +386,7 @@ export type Database = {
           avatar_url?: string | null
           country?: string | null
           created_at?: string
+          default_association?: string | null
           dob?: string | null
           foot?: string | null
           id?: string
@@ -336,7 +394,15 @@ export type Database = {
           phone?: string | null
           position?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_default_association_fkey"
+            columns: ["default_association"]
+            isOneToOne: false
+            referencedRelation: "associations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       referee_assignments: {
         Row: {
@@ -609,6 +675,10 @@ export type Database = {
       }
     }
     Functions: {
+      approve_membership_request: {
+        Args: { _request: string }
+        Returns: undefined
+      }
       can_manage_league: { Args: { _league: string }; Returns: boolean }
       has_grant: {
         Args: { _role: string; _sid: string; _stype: string }

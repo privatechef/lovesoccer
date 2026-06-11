@@ -1,3 +1,23 @@
+# BUILDLOG
+
+## Session 2 (2026-06-11, same day) — domain, email, MASTER.md, entrance layer
+
+- **Auth fixed in prod:** client env inlining bug (dynamic `process.env[name]` is undefined in client bundles) and PKCE-code handling in `/auth/confirm`; failures now carry a `reason=` param.
+- **Infrastructure:** `lovesoccer.app` + `www` live on Vercel (Spaceship DNS, Spacemail MX preserved); Resend custom SMTP (domain verified, DKIM/SPF on `send.`); Supabase Site URL + allowlist + token_hash email template set by Martin.
+- **MASTER.md** created — merges MIGRATION v3 + IDENTITY + PAYMENTS into the single spec; root MIGRATION.md updated to the new_md revision; IDENTITY.md added at root.
+- **Entrance layer (MASTER.md Part II, milestone-2 scope) built:**
+  - `0003_identity.sql`: `profiles.default_association`, `membership_requests` (+ partial unique on pending), RLS (self file/read/withdraw; manager read/decide), `approve_membership_request()` SECURITY DEFINER RPC, `association_members` self/manager read policies. All verified: anon denied (42501), self flows allowed, RPC gated.
+  - One door `/login` (warm register: navy field, embroidered crest extracted from the design draft to `/public/crest.jpg`, cream card, gold pill, Newsreader italic). `/[assoc]/login` now 307s to `/login?next=/{slug}`.
+  - `/landing` (II.4): default_association → home slug; one membership → there; none → warm "Where do you play?" screen.
+  - `/hello` (II.3): one-field "What should we call you?", skippable; skip remembered via 1-year cookie (decision: cookie over schema flag — re-asks only on a new device, acceptable).
+  - "Make this my home" one-tap on the association page for members without a default; homepage gained a quiet "Sign in →".
+  - `/auth/confirm`: default destination `/landing`, open-redirect guard (`next` must be same-origin path), supports `redirect_to={{ .RedirectTo }}` template param.
+  - Martin's `default_association` set to CCS — his login now lands on `/css` directly.
+- **Join-pipeline UI deferred** (request/approve screens land with membership work, per II.9) — schema + RPC are ready.
+- **For Martin:** optionally update the magic-link template to carry the destination instead of hardcoding `/css`: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&redirect_to={{ .RedirectTo }}` — landing logic then applies to every login.
+
+---
+
 # BUILDLOG — Session 1
 
 Autonomous build of SESSION1_BRIEF.md T1–T8. Started and completed 2026-06-11.

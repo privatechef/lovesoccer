@@ -79,6 +79,20 @@ export default function Home() {
       >
         The first association on LoveSoccer · New Orleans, LA
       </div>
+      <Link
+        href="/login"
+        className="ccs-tap"
+        style={{
+          marginTop: 30,
+          fontFamily: "var(--font-warm-display), system-ui, sans-serif",
+          fontSize: 13.5,
+          fontWeight: 600,
+          color: WARM.rust,
+          textDecoration: "none",
+        }}
+      >
+        Sign in →
+      </Link>
     </main>
   );
 }
