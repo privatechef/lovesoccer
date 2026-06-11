@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../../shell";
 import { RosterManager } from "./roster-manager";
 import { ClaimTeam } from "./claim";
+import { TeamChat } from "./chat";
 
 const TZ = "America/Chicago";
 const fmtDate = (iso: string) =>
@@ -92,6 +93,8 @@ export default async function TeamPage({
   let canManage = false;
   let offerClaim = false;
   let hasPendingClaim = false;
+  let isMember = false;
+  let myName = "Member";
   if (user) {
     const [{ data: grants }, { data: anyManager }, { data: myClaim }, { data: membership }] =
       await Promise.all([
@@ -112,8 +115,25 @@ export default async function TeamPage({
     );
     // milestone 5: claimable when the team has no manager and I'm a member without a pending claim
     hasPendingClaim = !!myClaim;
-    offerClaim = !anyManager && !myClaim && !!membership && !canManage;
+    isMember = !!membership;
+    offerClaim = !anyManager && !myClaim && isMember && !canManage;
+    const { data: me } = await supabase.from("profiles").select("name").eq("id", user.id).single();
+    if (me?.name) myName = me.name;
   }
+
+  // milestone 8: chat (members only — RLS also enforces) + captain badges
+  const { data: chatMessages } = isMember
+    ? await supabase
+        .from("messages")
+        .select("id, body, created_at, author_name")
+        .eq("team_id", team.id)
+        .order("created_at", { ascending: true })
+        .limit(100)
+    : { data: null };
+  const { data: captainGrants } = await supabase
+    .from("role_grants").select("user_id").eq("role", "captain")
+    .eq("scope_type", "team").eq("scope_id", team.id);
+  const captainCount = (captainGrants ?? []).length;
 
   const eyebrow = {
     fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: C.inkFaint, fontWeight: 700,
@@ -240,6 +260,7 @@ export default async function TeamPage({
         {/* roster */}
         <div style={{ ...eyebrow, marginTop: 26, paddingBottom: 8, borderBottom: `1px solid ${C.line}` }}>
           Roster · {(roster ?? []).length}
+          {captainCount > 0 ? ` · ${captainCount} captain${captainCount === 1 ? "" : "s"}` : ""}
         </div>
         {canManage ? (
           <RosterManager assoc={association.slug} teamId={team.id} players={roster ?? []} />
@@ -258,6 +279,24 @@ export default async function TeamPage({
               </span>
             </div>
           ))
+        )}
+
+        {/* team chat — members only (milestone 8) */}
+        {isMember && (
+          <>
+            <div style={{ ...eyebrow, marginTop: 26, paddingBottom: 8, borderBottom: `1px solid ${C.line}` }}>
+              Team chat
+            </div>
+            <TeamChat
+              assoc={association.slug}
+              teamId={team.id}
+              messages={(chatMessages ?? []).map((m) => ({
+                id: m.id, body: m.body, created_at: m.created_at ?? "",
+                author: m.author_name || "Member",
+              }))}
+              myName={myName}
+            />
+          </>
         )}
       </div>
     </Shell>

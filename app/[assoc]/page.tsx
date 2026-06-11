@@ -7,6 +7,7 @@ import { Shell } from "./shell";
 import { Tabs } from "./tabs";
 import { MakeHome } from "./make-home";
 import { JoinRequest } from "./join";
+import { FreeAgentToggle } from "./free-agent-toggle";
 import { RsvpPanel } from "./match/[id]/rsvp";
 
 const TZ = "America/Chicago";
@@ -46,6 +47,7 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
   let pendingCount = 0;
   let unscoredCount = 0;
   let claimsCount = 0;
+  let freeAgentActive = false;
   let myTeam: { id: string; name: string; leagueName: string } | null = null;
   let nextMatch:
     | {
@@ -73,6 +75,12 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
     isMember = !!membership;
     hasPending = !!myRequest;
     offerHome = isMember && !profile?.default_association;
+    if (isMember) {
+      const { data: fa } = await supabase
+        .from("free_agents").select("active").eq("user_id", user.id)
+        .eq("association_id", association.id).maybeSingle();
+      freeAgentActive = !!fa?.active;
+    }
     isManager = (grants ?? []).some(
       (g) => g.role === "association_manager" && g.scope_type === "association" && g.scope_id === association.id
     );
@@ -295,6 +303,14 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
           </Link>
         )}
 
+        {isMember && (
+          <FreeAgentToggle
+            assocId={association.id}
+            slug={association.slug}
+            assocName={association.name}
+            active={freeAgentActive}
+          />
+        )}
         {offerHome && (
           <MakeHome assocId={association.id} slug={association.slug} name={association.name} />
         )}

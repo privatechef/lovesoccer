@@ -222,6 +222,58 @@ export type Database = {
           },
         ]
       }
+      free_agents: {
+        Row: {
+          active: boolean
+          association_id: string
+          created_at: string | null
+          id: string
+          league_id: string | null
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          association_id: string
+          created_at?: string | null
+          id?: string
+          league_id?: string | null
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          association_id?: string
+          created_at?: string | null
+          id?: string
+          league_id?: string | null
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "free_agents_association_id_fkey"
+            columns: ["association_id"]
+            isOneToOne: false
+            referencedRelation: "associations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "free_agents_league_id_fkey"
+            columns: ["league_id"]
+            isOneToOne: false
+            referencedRelation: "leagues"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "free_agents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leagues: {
         Row: {
           age_min: number | null
@@ -500,6 +552,55 @@ export type Database = {
           {
             foreignKeyName: "membership_requests_player_id_fkey"
             columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          author_name: string | null
+          body: string
+          created_at: string | null
+          id: string
+          team_id: string
+          user_id: string | null
+        }
+        Insert: {
+          author_name?: string | null
+          body: string
+          created_at?: string | null
+          id?: string
+          team_id: string
+          user_id?: string | null
+        }
+        Update: {
+          author_name?: string | null
+          body?: string
+          created_at?: string | null
+          id?: string
+          team_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "v_standings"
+            referencedColumns: ["team_id"]
+          },
+          {
+            foreignKeyName: "messages_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -847,6 +948,10 @@ export type Database = {
       }
     }
     Functions: {
+      appoint_captain: {
+        Args: { _team: string; _user: string }
+        Returns: undefined
+      }
       approve_claim: { Args: { _claim_id: string }; Returns: undefined }
       approve_membership_request: {
         Args: { _request: string }
@@ -867,6 +972,10 @@ export type Database = {
       }
       is_match_referee: { Args: { _match: string }; Returns: boolean }
       is_member_of: { Args: { _assoc: string }; Returns: boolean }
+      remove_captain: {
+        Args: { _team: string; _user: string }
+        Returns: undefined
+      }
       scope_association: {
         Args: { _sid: string; _stype: string }
         Returns: string
@@ -875,6 +984,7 @@ export type Database = {
         Args: { _away: number; _home: number; _match: string }
         Returns: undefined
       }
+      team_association: { Args: { _team: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never
