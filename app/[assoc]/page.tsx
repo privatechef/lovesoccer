@@ -271,6 +271,12 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
                 {unscoredCount} past match{unscoredCount === 1 ? "" : "es"} without a score
               </div>
             </Link>
+            <Link href={`/${association.slug}/admin/venues`} className="ccs-tap" style={rowBtn}>
+              <div className="flex items-center justify-between">
+                <span style={rowLabel}>Venues</span>
+                <ChevronRight size={15} color={C.inkFaint} />
+              </div>
+            </Link>
           </>
         )}
 

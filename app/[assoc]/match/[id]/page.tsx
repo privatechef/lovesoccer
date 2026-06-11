@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../../shell";
 import { RsvpPanel } from "./rsvp";
 import { ConfirmPanel } from "./confirm-panel";
+import { MatchAdmin } from "./match-admin";
 
 const TZ = "America/Chicago";
 const fmtDate = (iso: string) =>
@@ -111,7 +112,7 @@ export default async function MatchPage({
   const { data: match } = await supabase
     .from("matches")
     .select(
-      `id, status, result_status, matchweek, home_score, away_score, kickoff_at,
+      `id, status, result_status, matchweek, home_score, away_score, kickoff_at, venue_id,
        league:leagues!inner(id, name, slug, association_id, season:seasons(name)),
        home:teams!matches_home_team_id_fkey(id, name),
        away:teams!matches_away_team_id_fkey(id, name),
@@ -146,21 +147,39 @@ export default async function MatchPage({
   const isDisputed = !isFinal && match.result_status === "disputed";
   const showScore = isFinal || isSubmitted || isDisputed;
 
-  // confirm/dispute panel eligibility (cosmetic — the RPC re-checks)
+  // panel eligibility (cosmetic — RPCs/policies re-check)
   let canConfirm = false;
-  if (user && match.result_status === "submitted") {
+  let canAdmin = false;
+  let venueOptions: { id: string; name: string }[] = [];
+  if (user) {
     const { data: grants } = await supabase
       .from("role_grants")
       .select("role, scope_type, scope_id")
       .eq("user_id", user.id);
-    canConfirm = (grants ?? []).some(
+    const isLeagueMgr = (grants ?? []).some(
       (g) =>
-        (g.role === "team_manager" && g.scope_type === "team" &&
-          (g.scope_id === match.home.id || g.scope_id === match.away.id)) ||
         (g.role === "league_manager" && g.scope_type === "league" && g.scope_id === match.league.id) ||
         (g.role === "association_manager" && g.scope_type === "association" && g.scope_id === association.id)
     );
+    canAdmin = isLeagueMgr;
+    canConfirm =
+      match.result_status === "submitted" &&
+      (isLeagueMgr ||
+        (grants ?? []).some(
+          (g) =>
+            g.role === "team_manager" && g.scope_type === "team" &&
+            (g.scope_id === match.home.id || g.scope_id === match.away.id)
+        ));
+    if (canAdmin) {
+      const { data: vs } = await supabase
+        .from("venues").select("id, name").eq("association_id", association.id).order("name");
+      venueOptions = vs ?? [];
+    }
   }
+  // Chicago-local value for the datetime-local input
+  const kickoffLocal = match.kickoff_at
+    ? new Date(match.kickoff_at).toLocaleString("sv-SE", { timeZone: TZ }).slice(0, 16).replace(" ", "T")
+    : null;
 
   const teamName = (tid: string | null) =>
     tid === match.home.id ? match.home.name : tid === match.away.id ? match.away.name : "";
@@ -242,6 +261,15 @@ export default async function MatchPage({
         </div>
 
         {canConfirm && <ConfirmPanel assoc={association.slug} matchId={match.id} />}
+        {canAdmin && (
+          <MatchAdmin
+            assoc={association.slug}
+            matchId={match.id}
+            venues={venueOptions}
+            currentVenueId={match.venue_id}
+            currentKickoffLocal={kickoffLocal}
+          />
+        )}
 
         {/* timeline */}
         {(events ?? []).length > 0 && (
