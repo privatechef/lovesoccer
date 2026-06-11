@@ -1,9 +1,10 @@
-// One-time admin bootstrap (brief §6): create the manager/referee user via the
-// Admin API, then grant roles. Run: node --env-file=.env.local scripts/grant-roles.mjs
+// Admin bootstrap (brief §6): create a user via the Admin API (if needed), then
+// grant manager/referee/team-manager/player roles on CCS.
+// Run: node --env-file=.env.local scripts/grant-roles.mjs [email]
 // Reads SUPABASE_SERVICE_ROLE_KEY from env — server-side only, never committed.
 import { createClient } from "@supabase/supabase-js";
 
-const EMAIL = "martin@lovesoccer.app";
+const EMAIL = process.argv[2] || "martin@lovesoccer.app";
 const admin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -51,6 +52,7 @@ for (const grant of [
   { role: "association_manager", scope_type: "association", scope_id: css.id },
   { role: "referee", scope_type: "association", scope_id: css.id },
   { role: "team_manager", scope_type: "team", scope_id: friedman.id },
+  { role: "player", scope_type: "association", scope_id: css.id },
 ]) {
   const r = await admin.from("role_grants")
     .upsert({ user_id: userId, ...grant }, { onConflict: "user_id,role,scope_type,scope_id" });
