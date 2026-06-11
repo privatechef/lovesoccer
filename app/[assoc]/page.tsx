@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Shell } from "./shell";
 import { Tabs } from "./tabs";
 import { MakeHome } from "./make-home";
+import { JoinRequest } from "./join";
 
 export default async function AssocHome({ params }: { params: Promise<{ assoc: string }> }) {
   const { assoc } = await params;
@@ -22,20 +23,51 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
     data: { user },
   } = await supabase.auth.getUser();
 
-  // II.4 — offer "make this my home" the first time a member lands here.
+  // II.4 home offer + II.5 join state + manager strip.
   let offerHome = false;
+  let isMember = false;
+  let hasPending = false;
+  let pendingCount = 0;
+  let isManager = false;
   if (user) {
-    const [{ data: profile }, { data: membership }] = await Promise.all([
-      supabase.from("profiles").select("default_association").eq("id", user.id).single(),
-      supabase
-        .from("association_members")
-        .select("user_id")
+    const [{ data: profile }, { data: membership }, { data: myRequest }, { data: grant }] =
+      await Promise.all([
+        supabase.from("profiles").select("default_association").eq("id", user.id).single(),
+        supabase
+          .from("association_members")
+          .select("user_id")
+          .eq("association_id", association.id)
+          .eq("user_id", user.id)
+          .eq("status", "active")
+          .maybeSingle(),
+        supabase
+          .from("membership_requests")
+          .select("id")
+          .eq("association_id", association.id)
+          .eq("player_id", user.id)
+          .eq("status", "pending")
+          .maybeSingle(),
+        supabase
+          .from("role_grants")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("role", "association_manager")
+          .eq("scope_type", "association")
+          .eq("scope_id", association.id)
+          .maybeSingle(),
+      ]);
+    isMember = !!membership;
+    hasPending = !!myRequest;
+    isManager = !!grant;
+    offerHome = isMember && !profile?.default_association;
+    if (isManager) {
+      const { count } = await supabase
+        .from("membership_requests")
+        .select("*", { count: "exact", head: true })
         .eq("association_id", association.id)
-        .eq("user_id", user.id)
-        .eq("status", "active")
-        .maybeSingle(),
-    ]);
-    offerHome = !!membership && !profile?.default_association;
+        .eq("status", "pending");
+      pendingCount = count ?? 0;
+    }
   }
 
   return (
@@ -55,6 +87,39 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
         </Link>
         {offerHome && (
           <MakeHome assocId={association.id} slug={association.slug} name={association.name} />
+        )}
+        {user && !isMember && !hasPending && (
+          <JoinRequest assocId={association.id} slug={association.slug} name={association.name} />
+        )}
+        {user && !isMember && hasPending && (
+          <div
+            style={{
+              marginTop: 14, border: `1px solid ${C.line}`, background: "#FAFAF7",
+              borderRadius: 12, padding: "12px 14px", fontSize: 12.5, color: C.inkSoft, lineHeight: 1.5,
+            }}
+          >
+            Request sent — waiting on the association manager.
+          </div>
+        )}
+        {isManager && (
+          <Link
+            href={`/${association.slug}/admin/requests`}
+            className="ccs-tap flex items-center justify-between"
+            style={{
+              marginTop: 14, border: `1px solid ${C.line}`, background: "#FAFAF7",
+              borderRadius: 12, padding: "12px 14px", textDecoration: "none",
+            }}
+          >
+            <span style={{ fontSize: 12.5, color: C.inkSoft }}>Join requests</span>
+            <span
+              style={{
+                fontFamily: F.display, fontWeight: 800, fontSize: 13, color: pendingCount > 0 ? C.accent : C.inkFaint,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {pendingCount}
+            </span>
+          </Link>
         )}
         <div
           style={{
