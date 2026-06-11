@@ -1,5 +1,19 @@
 # BUILDLOG
 
+## Session 3 (2026-06-11) — B1–B7: projections, RSVP, join pipeline, roster, ref pickup
+
+All seven goal tasks shipped, each gated (tsc+build → acceptance → deploy → live verify → commit):
+
+- **B1** `5976e59` — prototype tab bar (Home/Fixtures/Table) shared across the assoc app; league-switcher moved up to the shared level; tabs carry the `?league=` filter.
+- **B2** `7090bce` — `/css/fixtures`: FixturesView port (matchweek groups, "This week", scores/times), all three leagues verified live.
+- **B3** `13c2595` — `/css/match/[id]`: scoreboard header, events timeline, verbatim VenueCard with maps-dir Directions. Composed from already-ported §3a patterns rather than the prototype's full MatchReport (decision: report view's RSVP/chat/stats deps are later milestones).
+- **B4** `9370dfa` — RSVP panel on scheduled-match pages, ported from the prototype's inverted-hero segment (win/draw/loss fills). 6/6 RLS checks (upsert, change, public counts, anon 42501, delete, restore).
+- **B5** `87cba02` — join pipeline UI: request-to-join + pending state on assoc home, manager console `/css/admin/requests` (Approve→RPC / Decline), manager strip with pending count. Migration `0004_manager_reads.sql` (decision: managers may read profiles of their requesters/members — needed to vet; profiles stay self-only otherwise). 7/7 checks incl. non-manager denials; throwaway test users cleaned up.
+- **B6** `13a1b10` — `0005_friedman_roster.sql` (22 real names, user_id null = unclaimed) + scorer-picker bottom sheet in the ref console; timeline shows attributed scorers. Test-then-revert passed.
+- **B7** `b0dd9b5` — `/css/ref`: referee overview (hero stripe, day-grouped upcoming games, Open/Covered/Yours) with pickup/drop via ra_self. Allow/deny/revert verified.
+
+Notes: B1–B3 deployed together so prod never served dead tab/row links (commits stayed per-task). Postponed fixtures render "PPD" (decision; prototype had no postponed state). Cards remain team-attributed only (roster picker is goals-only per goal scope).
+
 ## Session 2 (2026-06-11, same day) — domain, email, MASTER.md, entrance layer
 
 - **Auth fixed in prod:** client env inlining bug (dynamic `process.env[name]` is undefined in client bundles) and PKCE-code handling in `/auth/confirm`; failures now carry a `reason=` param.
