@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { AMBER, C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../../shell";
+import { RsvpPanel } from "./rsvp";
 
 const TZ = "America/Chicago";
 const fmtDate = (iso: string) =>
@@ -119,12 +120,25 @@ export default async function MatchPage({
     .single();
   if (!match || match.league.association_id !== association.id) notFound();
 
-  const { data: events } = await supabase
-    .from("match_events")
-    .select("id, type, team_id, player_name, minute")
-    .eq("match_id", id)
-    .order("minute", { ascending: false, nullsFirst: true })
-    .order("created_at", { ascending: false });
+  const [{ data: events }, { data: rsvps }, { data: { user } }] = await Promise.all([
+    supabase
+      .from("match_events")
+      .select("id, type, team_id, player_name, minute")
+      .eq("match_id", id)
+      .order("minute", { ascending: false, nullsFirst: true })
+      .order("created_at", { ascending: false }),
+    supabase.from("rsvps").select("user_id, status").eq("match_id", id),
+    supabase.auth.getUser(),
+  ]);
+
+  const counts = { in: 0, maybe: 0, out: 0 };
+  let mine: "in" | "maybe" | "out" | null = null;
+  for (const r of rsvps ?? []) {
+    if (r.status === "in" || r.status === "maybe" || r.status === "out") {
+      counts[r.status]++;
+      if (user && r.user_id === user.id) mine = r.status;
+    }
+  }
 
   const isFinal = match.status === "final" && match.home_score != null && match.away_score != null;
   const teamName = (tid: string | null) =>
@@ -228,6 +242,17 @@ export default async function MatchPage({
               </div>
             ))}
           </div>
+        )}
+
+        {/* RSVP — scheduled matches only */}
+        {match.status === "scheduled" && (
+          <RsvpPanel
+            assoc={association.slug}
+            matchId={match.id}
+            mine={mine}
+            counts={counts}
+            signedIn={!!user}
+          />
         )}
 
         {/* venue */}
