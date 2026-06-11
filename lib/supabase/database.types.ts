@@ -214,6 +214,7 @@ export type Database = {
         Row: {
           away_score: number | null
           away_team_id: string
+          confirmed_by: string | null
           home_score: number | null
           home_team_id: string
           id: string
@@ -221,12 +222,15 @@ export type Database = {
           league_id: string
           matchweek: number | null
           referee_id: string | null
+          result_status: string
           status: string
+          submitted_by: string | null
           venue_id: string | null
         }
         Insert: {
           away_score?: number | null
           away_team_id: string
+          confirmed_by?: string | null
           home_score?: number | null
           home_team_id: string
           id?: string
@@ -234,12 +238,15 @@ export type Database = {
           league_id: string
           matchweek?: number | null
           referee_id?: string | null
+          result_status?: string
           status?: string
+          submitted_by?: string | null
           venue_id?: string | null
         }
         Update: {
           away_score?: number | null
           away_team_id?: string
+          confirmed_by?: string | null
           home_score?: number | null
           home_team_id?: string
           id?: string
@@ -247,7 +254,9 @@ export type Database = {
           league_id?: string
           matchweek?: number | null
           referee_id?: string | null
+          result_status?: string
           status?: string
+          submitted_by?: string | null
           venue_id?: string | null
         }
         Relationships: [
@@ -264,6 +273,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_standings"
             referencedColumns: ["team_id"]
+          },
+          {
+            foreignKeyName: "matches_confirmed_by_fkey"
+            columns: ["confirmed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "matches_home_team_id_fkey"
@@ -289,6 +305,13 @@ export type Database = {
           {
             foreignKeyName: "matches_referee_id_fkey"
             columns: ["referee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matches_submitted_by_fkey"
+            columns: ["submitted_by"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -679,12 +702,19 @@ export type Database = {
         Args: { _request: string }
         Returns: undefined
       }
+      can_confirm_result: { Args: { _match: string }; Returns: boolean }
       can_manage_league: { Args: { _league: string }; Returns: boolean }
+      confirm_result: { Args: { _match: string }; Returns: undefined }
+      dispute_result: { Args: { _match: string }; Returns: undefined }
       has_grant: {
         Args: { _role: string; _sid: string; _stype: string }
         Returns: boolean
       }
       is_match_referee: { Args: { _match: string }; Returns: boolean }
+      submit_result: {
+        Args: { _away: number; _home: number; _match: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

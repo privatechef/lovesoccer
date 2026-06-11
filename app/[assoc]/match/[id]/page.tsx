@@ -5,6 +5,7 @@ import { AMBER, C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../../shell";
 import { RsvpPanel } from "./rsvp";
+import { ConfirmPanel } from "./confirm-panel";
 
 const TZ = "America/Chicago";
 const fmtDate = (iso: string) =>
@@ -110,7 +111,7 @@ export default async function MatchPage({
   const { data: match } = await supabase
     .from("matches")
     .select(
-      `id, status, matchweek, home_score, away_score, kickoff_at,
+      `id, status, result_status, matchweek, home_score, away_score, kickoff_at,
        league:leagues!inner(id, name, slug, association_id, season:seasons(name)),
        home:teams!matches_home_team_id_fkey(id, name),
        away:teams!matches_away_team_id_fkey(id, name),
@@ -141,6 +142,26 @@ export default async function MatchPage({
   }
 
   const isFinal = match.status === "final" && match.home_score != null && match.away_score != null;
+  const isSubmitted = !isFinal && match.result_status === "submitted" && match.home_score != null;
+  const isDisputed = !isFinal && match.result_status === "disputed";
+  const showScore = isFinal || isSubmitted || isDisputed;
+
+  // confirm/dispute panel eligibility (cosmetic — the RPC re-checks)
+  let canConfirm = false;
+  if (user && match.result_status === "submitted") {
+    const { data: grants } = await supabase
+      .from("role_grants")
+      .select("role, scope_type, scope_id")
+      .eq("user_id", user.id);
+    canConfirm = (grants ?? []).some(
+      (g) =>
+        (g.role === "team_manager" && g.scope_type === "team" &&
+          (g.scope_id === match.home.id || g.scope_id === match.away.id)) ||
+        (g.role === "league_manager" && g.scope_type === "league" && g.scope_id === match.league.id) ||
+        (g.role === "association_manager" && g.scope_type === "association" && g.scope_id === association.id)
+    );
+  }
+
   const teamName = (tid: string | null) =>
     tid === match.home.id ? match.home.name : tid === match.away.id ? match.away.name : "";
   const eyebrow = {
@@ -187,24 +208,37 @@ export default async function MatchPage({
               </div>
               <div
                 style={{
-                  fontFamily: F.display, fontWeight: 800, fontSize: 50, lineHeight: 1, color: C.ink,
+                  fontFamily: F.display, fontWeight: 800, fontSize: 50, lineHeight: 1,
+                  color: isFinal ? C.ink : C.inkSoft,
                   fontVariantNumeric: "tabular-nums", margin: "6px 0 4px",
                 }}
               >
-                {isFinal ? score : "–"}
+                {showScore ? score : "–"}
               </div>
             </div>
           ))}
         </div>
-        <div style={{ textAlign: "center", marginTop: 2, fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: isFinal ? C.ink : C.inkFaint }}>
+        <div
+          style={{
+            textAlign: "center", marginTop: 2, fontSize: 10.5, fontWeight: 700, letterSpacing: 1,
+            textTransform: "uppercase",
+            color: isFinal ? C.ink : isSubmitted ? C.draw : isDisputed ? C.accent : C.inkFaint,
+          }}
+        >
           {isFinal
             ? "Final"
+            : isSubmitted
+            ? "Awaiting confirmation"
+            : isDisputed
+            ? "Result disputed"
             : match.status === "postponed"
             ? "Postponed"
             : match.kickoff_at
             ? `${fmtTime(match.kickoff_at)} kickoff`
             : "Scheduled"}
         </div>
+
+        {canConfirm && <ConfirmPanel assoc={association.slug} matchId={match.id} />}
 
         {/* timeline */}
         {(events ?? []).length > 0 && (

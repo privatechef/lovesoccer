@@ -44,6 +44,7 @@ export async function deleteEvent(assoc: string, matchId: string, eventId: strin
   return { ok: true };
 }
 
+// MASTER §6: the referee submits; a manager confirms before it's official.
 export async function finishMatch(
   assoc: string,
   matchId: string,
@@ -51,14 +52,13 @@ export async function finishMatch(
   awayScore: number
 ): Promise<Result> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("matches")
-    .update({ home_score: homeScore, away_score: awayScore, status: "final" })
-    .eq("id", matchId)
-    .select("id");
+  const { error } = await supabase.rpc("submit_result", {
+    _match: matchId,
+    _home: homeScore,
+    _away: awayScore,
+  });
   if (error) return { ok: false, error: error.message };
-  if (!data || data.length === 0) return { ok: false, error: "Not permitted" };
-  revalidatePath(`/${assoc}/table`);
+  revalidatePath(`/${assoc}/match/${matchId}`);
   revalidatePath(`/${assoc}/ref/match/${matchId}`);
   return { ok: true };
 }

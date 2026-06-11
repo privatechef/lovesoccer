@@ -24,3 +24,27 @@ export async function setRsvp(
   revalidatePath(`/${assoc}/match/${matchId}`);
   return { ok: true };
 }
+
+// MASTER §6 — a manager makes a submitted result official (RPC re-checks role).
+export async function confirmResult(
+  assoc: string,
+  matchId: string
+): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("confirm_result", { _match: matchId });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/${assoc}/match/${matchId}`);
+  revalidatePath(`/${assoc}/table`);
+  return { ok: true };
+}
+
+export async function disputeResult(
+  assoc: string,
+  matchId: string
+): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("dispute_result", { _match: matchId });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/${assoc}/match/${matchId}`);
+  return { ok: true };
+}

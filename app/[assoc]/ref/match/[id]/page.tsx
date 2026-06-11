@@ -18,7 +18,7 @@ export default async function RefMatchPage({
   const { data: match } = await supabase
     .from("matches")
     .select(
-      `id, status, matchweek, home_score, away_score, kickoff_at,
+      `id, status, result_status, matchweek, home_score, away_score, kickoff_at,
        league:leagues!inner(id, name, association_id, season:seasons(name)),
        home:teams!matches_home_team_id_fkey(id, name),
        away:teams!matches_away_team_id_fkey(id, name),
@@ -64,6 +64,7 @@ export default async function RefMatchPage({
         match={{
           id: match.id,
           status: match.status,
+          resultStatus: match.result_status,
           matchweek: match.matchweek,
           venue: match.venue?.name ?? null,
           home: match.home,

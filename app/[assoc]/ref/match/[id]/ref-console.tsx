@@ -42,7 +42,10 @@ export function RefConsole({
   signedIn,
 }: {
   assoc: string;
-  match: { id: string; status: string; matchweek: number | null; venue: string | null; home: Team; away: Team };
+  match: {
+    id: string; status: string; resultStatus: string; matchweek: number | null;
+    venue: string | null; home: Team; away: Team;
+  };
   initialEvents: EventRow[];
   rosters: Record<string, string[]>;
   signedIn: boolean;
@@ -137,9 +140,17 @@ export function RefConsole({
         >
           <ArrowLeft size={15} /> Home
         </Link>
-        {match.status === "final" || saved ? (
+        {match.status === "final" ? (
           <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: C.ink }}>
             Final
+          </span>
+        ) : match.resultStatus === "submitted" || saved ? (
+          <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: C.draw }}>
+            Submitted
+          </span>
+        ) : match.resultStatus === "disputed" ? (
+          <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: C.accent }}>
+            Disputed
           </span>
         ) : running ? (
           <span
@@ -445,10 +456,10 @@ export function RefConsole({
         <div style={{ marginTop: 14, fontSize: 12.5, color: C.loss, lineHeight: 1.5 }}>{error}</div>
       )}
 
-      {/* finish */}
+      {/* finish — submits the result; a manager confirms it (MASTER §6) */}
       {saved ? (
         <Link
-          href={`/${assoc}/table`}
+          href={`/${assoc}/match/${match.id}`}
           className="ccs-tap"
           style={{
             display: "block", textAlign: "center", width: "100%", marginTop: 26, padding: "15px 0",
@@ -456,7 +467,7 @@ export function RefConsole({
             fontFamily: F.body, fontWeight: 700, fontSize: 16,
           }}
         >
-          Saved · view the table →
+          Submitted · view the match →
         </Link>
       ) : (
         <button
@@ -469,11 +480,12 @@ export function RefConsole({
             fontWeight: 700, fontSize: 16, opacity: pending ? 0.6 : 1,
           }}
         >
-          Finish &amp; save · {hg}–{ag}
+          Submit result · {hg}–{ag}
         </button>
       )}
       <p style={{ color: C.inkFaint, fontSize: 11.5, marginTop: 12, lineHeight: 1.6, textAlign: "center" }}>
-        Everything you log is saved to the match record. Finishing sets the official result.
+        Everything you log is saved to the match record. The result becomes official once a
+        team or league manager confirms it.
       </p>
     </div>
   );
