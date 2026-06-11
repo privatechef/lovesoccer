@@ -51,7 +51,7 @@ export default async function RefOverview({ params }: { params: Promise<{ assoc:
   let lastDay = "";
 
   return (
-    <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
+    <Shell name={association.name} season={seasons?.[0]?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="referee">
       <div className="ccs-up">
         {/* referee hero stripe (§3a) */}
         <div

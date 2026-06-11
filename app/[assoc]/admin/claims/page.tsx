@@ -51,7 +51,7 @@ export default async function ClaimsPage({ params }: { params: Promise<{ assoc: 
   } as const;
 
   return (
-    <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
+    <Shell name={association.name} season={seasons?.[0]?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="manager">
       <div className="ccs-up">
         <Link
           href={`/${association.slug}`}

@@ -188,7 +188,7 @@ export default async function MatchPage({
   } as const;
 
   return (
-    <Shell name={association.name} season={match.league.season?.name ?? ""}>
+    <Shell name={association.name} season={match.league.season?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="player">
       <div className="ccs-up">
         <Link
           href={`/${association.slug}/fixtures?league=${match.league.slug}`}

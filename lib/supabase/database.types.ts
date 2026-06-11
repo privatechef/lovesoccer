@@ -42,16 +42,19 @@ export type Database = {
       association_members: {
         Row: {
           association_id: string
+          joined_at: string
           status: string
           user_id: string
         }
         Insert: {
           association_id: string
+          joined_at?: string
           status?: string
           user_id: string
         }
         Update: {
           association_id?: string
+          joined_at?: string
           status?: string
           user_id?: string
         }

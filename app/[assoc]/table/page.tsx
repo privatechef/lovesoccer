@@ -109,7 +109,7 @@ export default async function TablePage({
   const champions = CHAMPIONS[selected.slug];
 
   return (
-    <Shell name={association.name} season={season?.name ?? ""}>
+    <Shell name={association.name} season={season?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="player">
       <LeagueSwitcher
         leagues={leagues.map((l) => ({ slug: l.slug, name: l.name, teamCount: l.teams.length }))}
         selected={{ slug: selected.slug, name: selected.name }}

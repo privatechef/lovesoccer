@@ -33,7 +33,7 @@ export default async function VenuesAdminPage({ params }: { params: Promise<{ as
   ]);
 
   return (
-    <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
+    <Shell name={association.name} season={seasons?.[0]?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="manager">
       <div className="ccs-up">
         <Link
           href={`/${association.slug}`}

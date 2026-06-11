@@ -174,7 +174,7 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
       : null;
 
   return (
-    <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
+    <Shell name={association.name} season={seasons?.[0]?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="player">
       <Tabs slug={association.slug} active="home" />
       <div className="ccs-up" style={{ marginTop: 16 }}>
         {/* my team — identity header (prototype HomeView shape) */}

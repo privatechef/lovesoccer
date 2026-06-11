@@ -140,7 +140,7 @@ export default async function TeamPage({
   } as const;
 
   return (
-    <Shell name={association.name} season={team.league.season?.name ?? ""}>
+    <Shell name={association.name} season={team.league.season?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="player">
       <div className="ccs-up">
         <Link
           href={`/${association.slug}/table?league=${team.league.slug}`}

@@ -58,7 +58,7 @@ export default async function RefMatchPage({
   } = await supabase.auth.getUser();
 
   return (
-    <Shell name={association.name} season={match.league.season?.name ?? ""}>
+    <Shell name={association.name} season={match.league.season?.name ?? ""} assoc={{ id: association.id, slug: association.slug }} surface="referee">
       <RefConsole
         assoc={association.slug}
         match={{

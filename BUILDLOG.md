@@ -1,5 +1,12 @@
 # BUILDLOG
 
+## Session 6 — role lens + manager console with members directory
+
+- **Role lens** in the §3a shell: a quiet right-aligned chip under the masthead — "You're here as · PLAYER/REFEREE/MANAGER" — with a dropdown to switch *surfaces* when the account holds several. Doctrine note (MASTER II.7 forbids role pickers): this selects a surface, never an identity — exactly the prototype's goRef/goAdmin navigation, made visible. Current surface is declared per page (player/referee/manager); Shell self-fetches the user's grants.
+- **`/css/admin` console hub** — the Manager surface home: Members, Join requests, Claims, Venues, Results desk rows with live counts (accent when action is pending).
+- **`/css/admin/members` directory** — every active member with role chips (manager filled-ink, others outlined, free-agent green), team list, joined date; instant client-side search (name/team), filter chips (All/Managers/Referees/Team mgrs/Captains/Free agents), A–Z / Newest sort, count line ("N members · M shown"), staggered ccs-up entrances. Migration `0015` added `association_members.joined_at` (MASTER shape; Session-1 slice omitted it — existing rows truthfully backfill to today).
+- Verified live with a session cookie: lens on all three surfaces, console + directory render with martin's data, anon gets 404s and no lens. 8/8.
+
 ## Session 5 (2026-06-11, night) — D1–D5: claims, venues, team mgmt, marketing site, ref polish
 
 - **D1** `e8e4e40` — claims (migration `0009`): full role set (deputy/club_owner + rights/granted_by), claims table, `deputy_can`/`is_member_of`/`scope_association` helpers, `approve_claim` RPC with competing-claim auto-decline, claim-resolver profile-read policy. UI: "Claim this team" on manager-less team pages, `/css/admin/claims` console, Claims strip on the manager home. 10/10 checks (two competing claimants; approve → grant + auto-decline; denials; cleanup).
