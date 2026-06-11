@@ -7,18 +7,30 @@ import { C, F } from "@/lib/design";
 export function LoginForm({ assocSlug }: { assocSlug: string }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/confirm?next=/${assocSlug}`,
-      },
-    });
-    setState(error ? "error" : "sent");
+    setErrorMsg(null);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/confirm?next=/${assocSlug}`,
+        },
+      });
+      if (error) {
+        setErrorMsg(error.message);
+        setState("error");
+      } else {
+        setState("sent");
+      }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong");
+      setState("error");
+    }
   }
 
   if (state === "sent") {
@@ -65,8 +77,8 @@ export function LoginForm({ assocSlug }: { assocSlug: string }) {
         {state === "sending" ? "Sending…" : "Email me a sign-in link"}
       </button>
       {state === "error" && (
-        <div style={{ marginTop: 10, fontSize: 12, color: C.loss }}>
-          Couldn&apos;t send the link — try again.
+        <div style={{ marginTop: 10, fontSize: 12, color: C.loss, lineHeight: 1.5 }}>
+          Couldn&apos;t send the link{errorMsg ? ` — ${errorMsg}` : " — try again."}
         </div>
       )}
     </form>
