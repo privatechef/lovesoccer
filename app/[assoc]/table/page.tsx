@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../shell";
-import { LeagueSwitcher } from "./league-switcher";
+import { Tabs } from "../tabs";
+import { LeagueSwitcher } from "../league-switcher";
 
 // Reigning champions per league (site copy; not part of the schema slice).
 const CHAMPIONS: Record<string, string> = {
@@ -114,17 +115,7 @@ export default async function TablePage({
         basePath={`/${association.slug}/table`}
       />
 
-      {/* tabs — only Table exists in this slice */}
-      <div style={{ display: "flex", gap: 20, marginTop: 18, borderBottom: `1px solid ${C.line}` }}>
-        <span
-          style={{
-            padding: "0 0 10px", fontFamily: F.body, fontWeight: 600, fontSize: 14,
-            letterSpacing: 0.2, color: C.ink, borderBottom: `2px solid ${C.ink}`, marginBottom: -1,
-          }}
-        >
-          Table
-        </span>
-      </div>
+      <Tabs slug={association.slug} active="table" league={selected.slug} />
 
       <div style={{ fontSize: 12, color: C.inkFaint, marginTop: 12, letterSpacing: 0.2 }}>
         {season?.name}&nbsp; · &nbsp;Matchweek {currentRound} of {totalRounds}&nbsp; · &nbsp;

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "./shell";
+import { Tabs } from "./tabs";
 import { MakeHome } from "./make-home";
 
 export default async function AssocHome({ params }: { params: Promise<{ assoc: string }> }) {
@@ -39,7 +40,8 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
 
   return (
     <Shell name={association.name} season={seasons?.[0]?.name ?? ""}>
-      <div className="ccs-up">
+      <Tabs slug={association.slug} active="home" />
+      <div className="ccs-up" style={{ marginTop: 16 }}>
         <Link
           href={`/${association.slug}/table`}
           className="ccs-tap"
