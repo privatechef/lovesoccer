@@ -198,14 +198,17 @@ export default async function MatchPage({
                 borderRight: idx === 0 ? `1px solid ${C.line}` : "none",
               }}
             >
-              <div
+              <Link
+                href={`/${association.slug}/teams/${team.id}`}
+                className="ccs-tap"
                 style={{
-                  fontFamily: F.display, fontWeight: 600, fontSize: 13, color: C.inkSoft,
-                  overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+                  display: "block", fontFamily: F.display, fontWeight: 600, fontSize: 13,
+                  color: C.inkSoft, overflow: "hidden", textOverflow: "ellipsis",
+                  whiteSpace: "nowrap", textDecoration: "none",
                 }}
               >
                 {team.name}
-              </div>
+              </Link>
               <div
                 style={{
                   fontFamily: F.display, fontWeight: 800, fontSize: 50, lineHeight: 1,

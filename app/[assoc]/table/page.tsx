@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
@@ -162,14 +163,17 @@ export default async function TablePage({
                       {r.pos}
                     </td>
                     <td style={{ padding: "13px 8px" }}>
-                      <span
+                      <Link
+                        href={`/${association.slug}/teams/${r.team_id}`}
+                        className="ccs-tap"
                         style={{
                           fontFamily: F.display, fontWeight: 500, fontSize: 15, color: C.ink,
                           whiteSpace: "nowrap", borderBottom: `1px solid ${C.line}`,
+                          textDecoration: "none",
                         }}
                       >
                         {r.name}
-                      </span>
+                      </Link>
                     </td>
                     <td style={{ ...num, textAlign: "center", color: C.inkSoft }}>{r.played}</td>
                     <td className="hidden sm:table-cell" style={{ ...num, textAlign: "center", color: C.ink }}>{r.won}</td>
