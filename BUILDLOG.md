@@ -1,5 +1,14 @@
 # BUILDLOG
 
+## Session 4 (2026-06-11, evening) — C1–C6: account, result authority, team pages, member home, data refresh
+
+- **C1** — sign-out (route handler — the brief-sanctioned write path; chosen over a server action so the live cookie-clearing is curl-verifiable) + `/account` (name, home association, memberships). 6/6 checks incl. a real cookie round-trip against prod.
+- **C2** — result authority (migration `0006`): `result_status`/`submitted_by`/`confirmed_by`, `forfeit` status, `submit_result`/`confirm_result`/`dispute_result` SECURITY DEFINER RPCs, `match_write` tightened to managers (a referee can no longer set `final` directly), seeded finals backfilled `confirmed`. Ref console submits; match page shows awaiting-confirmation publicly + confirm/dispute panel to managers. 14/14 checks: full submit→confirm and submit→dispute flows, standings only move on confirm, plain-player/anon denied, all reverted.
+- **C3** — team pages `/css/teams/[id]` (position, form, results, next match, roster) linked from table + match pages; managers edit rosters inline (migration `0007` `tp_manager_write`). 8/8 checks; Friedman's 22 names intact.
+- **C4** — role-aware member home per II.4: my-team header, next-match row + RSVP panel, referee strip (yours/open counts), manager strips (join requests, results desk). Anon home unchanged. Verified live with a session cookie.
+- **C5 — data refresh diff (site rescraped same evening):** 11 newly-final results applied via the manager's RLS-gated path — Friday: Zinnia 3-9 Dareelis, Jerusalem 4-2 Napoleon (both ex-"postponed" MW8), Napoleon 1-4 Swamp Chickens, Dareelis 7-4 Motagua, Friedman 1-4 Charleville (inferred from both standings rows; absent from the schedule display); Thursday: all six previously-"postponed" games were played late (Grey Iguanas 3-2 L90s, Boca 6-3 Muchachas, Muchachas 6-3 GV, Carli 1-6 L90s, Boca 4-3 Shiesty, St.Ann 0-5 Grey Iguanas). Wednesday: no changes (June 10 still unscored). Post-refresh, every team's GP+Pts matches the site exactly; dataset json updated with new notes. **Lesson recorded:** "no score + standings exclude it" can mean late entry, not postponement.
+- **C6** — pending below.
+
 ## Session 3 (2026-06-11) — B1–B7: projections, RSVP, join pipeline, roster, ref pickup
 
 All seven goal tasks shipped, each gated (tsc+build → acceptance → deploy → live verify → commit):

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "source": "https://crescentcitysoccer.com (league pages), scraped 2026-06-11",
+    "source": "https://crescentcitysoccer.com (league pages), scraped 2026-06-11, refreshed same day (evening)",
     "purpose": "Real CCS data for 0002_seed.sql (SESSION1_BRIEF.md §5). Maps 1:1 onto the §4 schema.",
     "timezone": "America/Chicago (all kickoff_at values are local CDT, -05:00)",
     "status_rule": "final = score published on the site; postponed = kickoff ≥7 days past, no score, and the published standings confirm the match was not counted; scheduled = everything else (including recent past matches whose results may simply not be posted yet)",
@@ -9,17 +9,46 @@
   "association": {
     "slug": "css",
     "name": "Crescent City Soccer",
-    "branding": { "accent": "#E5341F", "mark": "fleur-de-lis" }
+    "branding": {
+      "accent": "#E5341F",
+      "mark": "fleur-de-lis"
+    }
   },
   "seasons": [
-    { "name": "Spring 2026", "is_current": true },
-    { "name": "Summer 2026", "is_current": true }
+    {
+      "name": "Spring 2026",
+      "is_current": true
+    },
+    {
+      "name": "Summer 2026",
+      "is_current": true
+    }
   ],
   "venues": [
-    { "key": "green", "name": "SJ Green Charter School", "address": "2319 Valence St, New Orleans, LA 70115", "note": "Uptown" },
-    { "key": "harrell", "name": "Field at Harrell Stadium", "address": "8600 South Claiborne Ave, New Orleans, LA 70118", "note": "Carrollton" },
-    { "key": "wheatley", "name": "Field at Phillis Wheatley Elementary", "address": "2300 Dumaine St, New Orleans, LA 70119", "note": "Bayou St. John" },
-    { "key": "panam", "name": "Pan-American Stadium", "address": "194 Zachary Taylor Dr, New Orleans, LA 70124", "note": "City Park" }
+    {
+      "key": "green",
+      "name": "SJ Green Charter School",
+      "address": "2319 Valence St, New Orleans, LA 70115",
+      "note": "Uptown"
+    },
+    {
+      "key": "harrell",
+      "name": "Field at Harrell Stadium",
+      "address": "8600 South Claiborne Ave, New Orleans, LA 70118",
+      "note": "Carrollton"
+    },
+    {
+      "key": "wheatley",
+      "name": "Field at Phillis Wheatley Elementary",
+      "address": "2300 Dumaine St, New Orleans, LA 70119",
+      "note": "Bayou St. John"
+    },
+    {
+      "key": "panam",
+      "name": "Pan-American Stadium",
+      "address": "194 Zachary Taylor Dr, New Orleans, LA 70124",
+      "note": "City Park"
+    }
   ],
   "leagues": [
     {
@@ -30,59 +59,448 @@
       "age_min": 40,
       "default_venue": "green",
       "teams": [
-        "Motagua", "Swamp Chickens", "Jerusalem FC", "Dareelis Nola",
-        "Friedman FC", "Charleville FC", "Napoleon FC", "Zinnia FC"
+        "Motagua",
+        "Swamp Chickens",
+        "Jerusalem FC",
+        "Dareelis Nola",
+        "Friedman FC",
+        "Charleville FC",
+        "Napoleon FC",
+        "Zinnia FC"
       ],
       "matches": [
-        { "mw": 1, "date": "2026-04-10", "kickoff_at": "2026-04-10T18:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Swamp Chickens", "home_score": 1, "away_score": 6, "status": "final" },
-        { "mw": 1, "date": "2026-04-10", "kickoff_at": "2026-04-10T19:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Dareelis Nola", "home_score": 2, "away_score": 10, "status": "final" },
-        { "mw": 1, "date": "2026-04-10", "kickoff_at": "2026-04-10T20:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Napoleon FC", "home_score": 3, "away_score": 2, "status": "final" },
-        { "mw": 1, "date": "2026-04-10", "kickoff_at": "2026-04-10T21:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Motagua", "home_score": 0, "away_score": 7, "status": "final" },
-
-        { "mw": 2, "date": "2026-04-17", "kickoff_at": "2026-04-17T18:00:00-05:00", "venue": "green", "home": "Motagua", "away": "Swamp Chickens", "home_score": 7, "away_score": 1, "status": "final" },
-        { "mw": 2, "date": "2026-04-17", "kickoff_at": "2026-04-17T19:00:00-05:00", "venue": "green", "home": "Dareelis Nola", "away": "Napoleon FC", "home_score": 2, "away_score": 2, "status": "final" },
-        { "mw": 2, "date": "2026-04-17", "kickoff_at": "2026-04-17T20:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Zinnia FC", "home_score": 9, "away_score": 0, "status": "final" },
-        { "mw": 2, "date": "2026-04-17", "kickoff_at": "2026-04-17T21:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Friedman FC", "home_score": 4, "away_score": 2, "status": "final" },
-
-        { "mw": 3, "date": "2026-04-24", "kickoff_at": "2026-04-24T18:15:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Friedman FC", "home_score": 3, "away_score": 0, "status": "final" },
-        { "mw": 3, "date": "2026-04-24", "kickoff_at": "2026-04-24T19:10:00-05:00", "venue": "green", "home": "Motagua", "away": "Swamp Chickens", "home_score": 3, "away_score": 3, "status": "final" },
-        { "mw": 3, "date": "2026-04-24", "kickoff_at": "2026-04-24T20:05:00-05:00", "venue": "green", "home": "Napoleon FC", "away": "Dareelis Nola", "home_score": 5, "away_score": 7, "status": "final" },
-        { "mw": 3, "date": "2026-04-24", "kickoff_at": "2026-04-24T21:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Zinnia FC", "home_score": 5, "away_score": 4, "status": "final" },
-
-        { "mw": 4, "date": "2026-05-01", "kickoff_at": "2026-05-01T18:00:00-05:00", "venue": "green", "home": "Dareelis Nola", "away": "Swamp Chickens", "home_score": 1, "away_score": 6, "status": "final" },
-        { "mw": 4, "date": "2026-05-01", "kickoff_at": "2026-05-01T19:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Friedman FC", "home_score": 7, "away_score": 4, "status": "final" },
-        { "mw": 4, "date": "2026-05-01", "kickoff_at": "2026-05-01T20:00:00-05:00", "venue": "green", "home": "Motagua", "away": "Jerusalem FC", "home_score": 0, "away_score": 5, "status": "final" },
-        { "mw": 4, "date": "2026-05-01", "kickoff_at": "2026-05-01T21:00:00-05:00", "venue": "green", "home": "Napoleon FC", "away": "Charleville FC", "home_score": 2, "away_score": 1, "status": "final" },
-
-        { "mw": 5, "date": "2026-05-08", "kickoff_at": "2026-05-08T18:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Swamp Chickens", "home_score": 1, "away_score": 4, "status": "final" },
-        { "mw": 5, "date": "2026-05-08", "kickoff_at": "2026-05-08T19:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Motagua", "home_score": 0, "away_score": 5, "status": "final" },
-        { "mw": 5, "date": "2026-05-08", "kickoff_at": "2026-05-08T20:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Napoleon FC", "home_score": 1, "away_score": 7, "status": "final" },
-        { "mw": 5, "date": "2026-05-08", "kickoff_at": "2026-05-08T21:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Dareelis Nola", "home_score": 3, "away_score": 3, "status": "final" },
-
-        { "mw": 6, "date": "2026-05-15", "kickoff_at": "2026-05-15T18:00:00-05:00", "venue": "green", "home": "Napoleon FC", "away": "Zinnia FC", "home_score": 7, "away_score": 2, "status": "final" },
-        { "mw": 6, "date": "2026-05-15", "kickoff_at": "2026-05-15T19:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Motagua", "home_score": 1, "away_score": 5, "status": "final" },
-        { "mw": 6, "date": "2026-05-15", "kickoff_at": "2026-05-15T20:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Dareelis Nola", "home_score": 3, "away_score": 0, "status": "final" },
-        { "mw": 6, "date": "2026-05-15", "kickoff_at": "2026-05-15T21:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Swamp Chickens", "home_score": 5, "away_score": 2, "status": "final" },
-
-        { "mw": 7, "date": "2026-05-22", "kickoff_at": "2026-05-22T18:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Motagua", "home_score": 5, "away_score": 14, "status": "final" },
-        { "mw": 7, "date": "2026-05-22", "kickoff_at": "2026-05-22T19:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Napoleon FC", "home_score": 2, "away_score": 6, "status": "final" },
-        { "mw": 7, "date": "2026-05-22", "kickoff_at": "2026-05-22T20:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Swamp Chickens", "home_score": 4, "away_score": 1, "status": "final" },
-        { "mw": 7, "date": "2026-05-22", "kickoff_at": "2026-05-22T21:00:00-05:00", "venue": "green", "home": "Dareelis Nola", "away": "Jerusalem FC", "home_score": 0, "away_score": 3, "status": "final" },
-
-        { "mw": 8, "date": "2026-05-29", "kickoff_at": "2026-05-29T18:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Swamp Chickens", "home_score": 2, "away_score": 3, "status": "final" },
-        { "mw": 8, "date": "2026-05-29", "kickoff_at": "2026-05-29T19:00:00-05:00", "venue": "green", "home": "Charleville FC", "away": "Motagua", "home_score": 1, "away_score": 5, "status": "final" },
-        { "mw": 8, "date": "2026-05-29", "kickoff_at": "2026-05-29T20:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Dareelis Nola", "status": "postponed", "note": "No score posted; published standings (GP) confirm not counted." },
-        { "mw": 8, "date": "2026-05-29", "kickoff_at": "2026-05-29T21:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Napoleon FC", "status": "postponed", "note": "No score posted; published standings (GP) confirm not counted." },
-
-        { "mw": 9, "date": "2026-06-05", "kickoff_at": "2026-06-05T18:00:00-05:00", "venue": "green", "home": "Napoleon FC", "away": "Swamp Chickens", "status": "scheduled", "note": "Kickoff passed; no result on the site yet (as of 2026-06-11)." },
-        { "mw": 9, "date": "2026-06-05", "kickoff_at": "2026-06-05T19:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Jerusalem FC", "status": "scheduled", "note": "Kickoff passed; no result on the site yet (as of 2026-06-11)." },
-        { "mw": 9, "date": "2026-06-05", "kickoff_at": "2026-06-05T20:00:00-05:00", "venue": "green", "home": "Dareelis Nola", "away": "Motagua", "status": "scheduled", "note": "Kickoff passed; no result on the site yet (as of 2026-06-11)." },
-        { "mw": 9, "date": "2026-06-05", "kickoff_at": "2026-06-05T21:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Charleville FC", "status": "scheduled", "note": "Kickoff passed; no result on the site yet (as of 2026-06-11)." },
-
-        { "mw": 10, "date": "2026-06-12", "kickoff_at": "2026-06-12T18:00:00-05:00", "venue": "green", "home": "Zinnia FC", "away": "Swamp Chickens", "status": "scheduled" },
-        { "mw": 10, "date": "2026-06-12", "kickoff_at": "2026-06-12T19:00:00-05:00", "venue": "green", "home": "Friedman FC", "away": "Dareelis Nola", "status": "scheduled" },
-        { "mw": 10, "date": "2026-06-12", "kickoff_at": "2026-06-12T20:00:00-05:00", "venue": "green", "home": "Jerusalem FC", "away": "Charleville FC", "status": "scheduled" },
-        { "mw": 10, "date": "2026-06-12", "kickoff_at": "2026-06-12T21:00:00-05:00", "venue": "green", "home": "Motagua", "away": "Napoleon FC", "status": "scheduled" }
+        {
+          "mw": 1,
+          "date": "2026-04-10",
+          "kickoff_at": "2026-04-10T18:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Swamp Chickens",
+          "home_score": 1,
+          "away_score": 6,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-04-10",
+          "kickoff_at": "2026-04-10T19:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Dareelis Nola",
+          "home_score": 2,
+          "away_score": 10,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-04-10",
+          "kickoff_at": "2026-04-10T20:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Napoleon FC",
+          "home_score": 3,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-04-10",
+          "kickoff_at": "2026-04-10T21:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Motagua",
+          "home_score": 0,
+          "away_score": 7,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-04-17",
+          "kickoff_at": "2026-04-17T18:00:00-05:00",
+          "venue": "green",
+          "home": "Motagua",
+          "away": "Swamp Chickens",
+          "home_score": 7,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-04-17",
+          "kickoff_at": "2026-04-17T19:00:00-05:00",
+          "venue": "green",
+          "home": "Dareelis Nola",
+          "away": "Napoleon FC",
+          "home_score": 2,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-04-17",
+          "kickoff_at": "2026-04-17T20:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Zinnia FC",
+          "home_score": 9,
+          "away_score": 0,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-04-17",
+          "kickoff_at": "2026-04-17T21:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Friedman FC",
+          "home_score": 4,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-04-24",
+          "kickoff_at": "2026-04-24T18:15:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Friedman FC",
+          "home_score": 3,
+          "away_score": 0,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-04-24",
+          "kickoff_at": "2026-04-24T19:10:00-05:00",
+          "venue": "green",
+          "home": "Motagua",
+          "away": "Swamp Chickens",
+          "home_score": 3,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-04-24",
+          "kickoff_at": "2026-04-24T20:05:00-05:00",
+          "venue": "green",
+          "home": "Napoleon FC",
+          "away": "Dareelis Nola",
+          "home_score": 5,
+          "away_score": 7,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-04-24",
+          "kickoff_at": "2026-04-24T21:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Zinnia FC",
+          "home_score": 5,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-01",
+          "kickoff_at": "2026-05-01T18:00:00-05:00",
+          "venue": "green",
+          "home": "Dareelis Nola",
+          "away": "Swamp Chickens",
+          "home_score": 1,
+          "away_score": 6,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-01",
+          "kickoff_at": "2026-05-01T19:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Friedman FC",
+          "home_score": 7,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-01",
+          "kickoff_at": "2026-05-01T20:00:00-05:00",
+          "venue": "green",
+          "home": "Motagua",
+          "away": "Jerusalem FC",
+          "home_score": 0,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-01",
+          "kickoff_at": "2026-05-01T21:00:00-05:00",
+          "venue": "green",
+          "home": "Napoleon FC",
+          "away": "Charleville FC",
+          "home_score": 2,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-05-08",
+          "kickoff_at": "2026-05-08T18:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Swamp Chickens",
+          "home_score": 1,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-05-08",
+          "kickoff_at": "2026-05-08T19:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Motagua",
+          "home_score": 0,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-05-08",
+          "kickoff_at": "2026-05-08T20:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Napoleon FC",
+          "home_score": 1,
+          "away_score": 7,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-05-08",
+          "kickoff_at": "2026-05-08T21:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Dareelis Nola",
+          "home_score": 3,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 6,
+          "date": "2026-05-15",
+          "kickoff_at": "2026-05-15T18:00:00-05:00",
+          "venue": "green",
+          "home": "Napoleon FC",
+          "away": "Zinnia FC",
+          "home_score": 7,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 6,
+          "date": "2026-05-15",
+          "kickoff_at": "2026-05-15T19:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Motagua",
+          "home_score": 1,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 6,
+          "date": "2026-05-15",
+          "kickoff_at": "2026-05-15T20:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Dareelis Nola",
+          "home_score": 3,
+          "away_score": 0,
+          "status": "final"
+        },
+        {
+          "mw": 6,
+          "date": "2026-05-15",
+          "kickoff_at": "2026-05-15T21:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Swamp Chickens",
+          "home_score": 5,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 7,
+          "date": "2026-05-22",
+          "kickoff_at": "2026-05-22T18:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Motagua",
+          "home_score": 5,
+          "away_score": 14,
+          "status": "final"
+        },
+        {
+          "mw": 7,
+          "date": "2026-05-22",
+          "kickoff_at": "2026-05-22T19:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Napoleon FC",
+          "home_score": 2,
+          "away_score": 6,
+          "status": "final"
+        },
+        {
+          "mw": 7,
+          "date": "2026-05-22",
+          "kickoff_at": "2026-05-22T20:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Swamp Chickens",
+          "home_score": 4,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 7,
+          "date": "2026-05-22",
+          "kickoff_at": "2026-05-22T21:00:00-05:00",
+          "venue": "green",
+          "home": "Dareelis Nola",
+          "away": "Jerusalem FC",
+          "home_score": 0,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 8,
+          "date": "2026-05-29",
+          "kickoff_at": "2026-05-29T18:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Swamp Chickens",
+          "home_score": 2,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 8,
+          "date": "2026-05-29",
+          "kickoff_at": "2026-05-29T19:00:00-05:00",
+          "venue": "green",
+          "home": "Charleville FC",
+          "away": "Motagua",
+          "home_score": 1,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 8,
+          "date": "2026-05-29",
+          "kickoff_at": "2026-05-29T20:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Dareelis Nola",
+          "status": "final",
+          "home_score": 3,
+          "away_score": 9
+        },
+        {
+          "mw": 8,
+          "date": "2026-05-29",
+          "kickoff_at": "2026-05-29T21:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Napoleon FC",
+          "status": "final",
+          "home_score": 4,
+          "away_score": 2
+        },
+        {
+          "mw": 9,
+          "date": "2026-06-05",
+          "kickoff_at": "2026-06-05T18:00:00-05:00",
+          "venue": "green",
+          "home": "Napoleon FC",
+          "away": "Swamp Chickens",
+          "status": "final",
+          "home_score": 1,
+          "away_score": 4
+        },
+        {
+          "mw": 9,
+          "date": "2026-06-05",
+          "kickoff_at": "2026-06-05T19:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Jerusalem FC",
+          "status": "scheduled",
+          "note": "Kickoff passed; no result on the site yet (as of 2026-06-11)."
+        },
+        {
+          "mw": 9,
+          "date": "2026-06-05",
+          "kickoff_at": "2026-06-05T20:00:00-05:00",
+          "venue": "green",
+          "home": "Dareelis Nola",
+          "away": "Motagua",
+          "status": "final",
+          "home_score": 7,
+          "away_score": 4
+        },
+        {
+          "mw": 9,
+          "date": "2026-06-05",
+          "kickoff_at": "2026-06-05T21:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Charleville FC",
+          "status": "final",
+          "note": "Score NOT displayed on the schedule, but both teams’ published standings count a 4-1 Charleville win. Inferred (2026-06-11 refresh).",
+          "home_score": 1,
+          "away_score": 4
+        },
+        {
+          "mw": 10,
+          "date": "2026-06-12",
+          "kickoff_at": "2026-06-12T18:00:00-05:00",
+          "venue": "green",
+          "home": "Zinnia FC",
+          "away": "Swamp Chickens",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-06-12",
+          "kickoff_at": "2026-06-12T19:00:00-05:00",
+          "venue": "green",
+          "home": "Friedman FC",
+          "away": "Dareelis Nola",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-06-12",
+          "kickoff_at": "2026-06-12T20:00:00-05:00",
+          "venue": "green",
+          "home": "Jerusalem FC",
+          "away": "Charleville FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-06-12",
+          "kickoff_at": "2026-06-12T21:00:00-05:00",
+          "venue": "green",
+          "home": "Motagua",
+          "away": "Napoleon FC",
+          "status": "scheduled"
+        }
       ],
       "playoffs_note": "June 19 semifinals and June 26 finals/friendlies exist on the site with TBD pairings; excluded because matches.home_team_id/away_team_id are NOT NULL."
     },
@@ -94,104 +512,771 @@
       "age_min": 30,
       "default_venue": null,
       "teams": [
-        "Grey Iguanas", "Further Uptowners", "Boca Seniors", "Lower 90s Kids",
-        "Carli Lloyds", "Shiesty FC", "Too Easy FC", "Muchachas Salvajes",
-        "Habibi FC", "Junk Drawer", "Melias Squad", "Bad Touch",
-        "St.Ann FC", "Good Vibrations"
+        "Grey Iguanas",
+        "Further Uptowners",
+        "Boca Seniors",
+        "Lower 90s Kids",
+        "Carli Lloyds",
+        "Shiesty FC",
+        "Too Easy FC",
+        "Muchachas Salvajes",
+        "Habibi FC",
+        "Junk Drawer",
+        "Melias Squad",
+        "Bad Touch",
+        "St.Ann FC",
+        "Good Vibrations"
       ],
       "matches": [
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T18:00:00-05:00", "venue": "green", "home": "Melias Squad", "away": "Carli Lloyds", "home_score": 2, "away_score": 2, "status": "final" },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T19:00:00-05:00", "venue": "green", "home": "Further Uptowners", "away": "Bad Touch", "home_score": 10, "away_score": 0, "status": "final" },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T20:00:00-05:00", "venue": "green", "home": "Grey Iguanas", "away": "Lower 90s Kids", "status": "postponed", "note": "No score posted; both teams GP=0 in published standings." },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T21:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Muchachas Salvajes", "status": "postponed", "note": "No score posted; both teams GP=0 in published standings." },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T18:00:00-05:00", "venue": "wheatley", "home": "St.Ann FC", "away": "Shiesty FC", "home_score": 4, "away_score": 3, "status": "final" },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T19:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Habibi FC", "home_score": 1, "away_score": 0, "status": "final" },
-        { "mw": 1, "date": "2026-05-28", "kickoff_at": "2026-05-28T20:00:00-05:00", "venue": "wheatley", "home": "Too Easy FC", "away": "Good Vibrations", "home_score": 4, "away_score": 4, "status": "final" },
-
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T18:00:00-05:00", "venue": "green", "home": "Muchachas Salvajes", "away": "Good Vibrations", "status": "postponed", "note": "No score posted; published GP counts exclude it." },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T19:00:00-05:00", "venue": "green", "home": "Carli Lloyds", "away": "Lower 90s Kids", "status": "postponed", "note": "No score posted; published GP counts exclude it." },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Shiesty FC", "status": "postponed", "note": "No score posted; published GP counts exclude it." },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T21:00:00-05:00", "venue": "green", "home": "St.Ann FC", "away": "Grey Iguanas", "status": "postponed", "note": "No score posted; published GP counts exclude it." },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Bad Touch", "home_score": 9, "away_score": 2, "status": "final", "note": "Score NOT displayed on the schedule, but both teams' published standings count a 9-2 Junk Drawer win (Junk Drawer GF 10 GA 2 over 2 GP; Bad Touch GF 2 GA 19 over 2 GP). Inferred." },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T19:00:00-05:00", "venue": "wheatley", "home": "Melias Squad", "away": "Habibi FC", "home_score": 6, "away_score": 3, "status": "final" },
-        { "mw": 2, "date": "2026-06-04", "kickoff_at": "2026-06-04T20:00:00-05:00", "venue": "wheatley", "home": "Too Easy FC", "away": "Further Uptowners", "home_score": 3, "away_score": 10, "status": "final" },
-
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T18:00:00-05:00", "venue": "green", "home": "Carli Lloyds", "away": "Habibi FC", "status": "scheduled" },
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T19:00:00-05:00", "venue": "green", "home": "Muchachas Salvajes", "away": "Lower 90s Kids", "status": "scheduled" },
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T20:00:00-05:00", "venue": "green", "home": "Junk Drawer", "away": "Grey Iguanas", "status": "scheduled" },
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T21:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T19:00:00-05:00", "venue": "wheatley", "home": "Melias Squad", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 3, "date": "2026-06-11", "kickoff_at": "2026-06-11T20:00:00-05:00", "venue": "wheatley", "home": "Good Vibrations", "away": "Bad Touch", "status": "scheduled" },
-
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T18:00:00-05:00", "venue": "green", "home": "Too Easy FC", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T19:00:00-05:00", "venue": "green", "home": "Carli Lloyds", "away": "Good Vibrations", "status": "scheduled" },
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Habibi FC", "status": "scheduled" },
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T18:00:00-05:00", "venue": "wheatley", "home": "Muchachas Salvajes", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T19:00:00-05:00", "venue": "wheatley", "home": "Melias Squad", "away": "Lower 90s Kids", "status": "scheduled" },
-        { "mw": 4, "date": "2026-06-18", "kickoff_at": "2026-06-18T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Further Uptowners", "status": "scheduled" },
-
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T18:00:00-05:00", "venue": "green", "home": "Good Vibrations", "away": "Habibi FC", "status": "scheduled" },
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T19:00:00-05:00", "venue": "green", "home": "Muchachas Salvajes", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T20:00:00-05:00", "venue": "green", "home": "Grey Iguanas", "away": "Too Easy FC", "status": "scheduled" },
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T18:00:00-05:00", "venue": "wheatley", "home": "Lower 90s Kids", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T19:00:00-05:00", "venue": "wheatley", "home": "Carli Lloyds", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 5, "date": "2026-06-25", "kickoff_at": "2026-06-25T20:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Boca Seniors", "status": "scheduled" },
-
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T18:00:00-05:00", "venue": "green", "home": "Lower 90s Kids", "away": "Habibi FC", "status": "scheduled" },
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T19:00:00-05:00", "venue": "green", "home": "Good Vibrations", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T20:00:00-05:00", "venue": "green", "home": "Too Easy FC", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Melias Squad", "status": "scheduled" },
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T19:00:00-05:00", "venue": "wheatley", "home": "Muchachas Salvajes", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 6, "date": "2026-07-02", "kickoff_at": "2026-07-02T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Boca Seniors", "status": "scheduled" },
-
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T18:00:00-05:00", "venue": "green", "home": "Junk Drawer", "away": "Carli Lloyds", "status": "scheduled" },
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T19:00:00-05:00", "venue": "green", "home": "Lower 90s Kids", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T20:00:00-05:00", "venue": "green", "home": "Too Easy FC", "away": "Boca Seniors", "status": "scheduled" },
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T18:00:00-05:00", "venue": "wheatley", "home": "Habibi FC", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T19:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Melias Squad", "status": "scheduled" },
-        { "mw": 7, "date": "2026-07-09", "kickoff_at": "2026-07-09T20:00:00-05:00", "venue": "wheatley", "home": "Good Vibrations", "away": "Further Uptowners", "status": "scheduled" },
-
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T18:00:00-05:00", "venue": "green", "home": "Habibi FC", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T19:00:00-05:00", "venue": "green", "home": "Too Easy FC", "away": "Melias Squad", "status": "scheduled" },
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Muchachas Salvajes", "status": "scheduled" },
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T19:00:00-05:00", "venue": "wheatley", "home": "Lower 90s Kids", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 8, "date": "2026-07-16", "kickoff_at": "2026-07-16T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Carli Lloyds", "status": "scheduled" },
-
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T18:00:00-05:00", "venue": "green", "home": "Habibi FC", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T19:00:00-05:00", "venue": "green", "home": "Too Easy FC", "away": "Carli Lloyds", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Melias Squad", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T18:00:00-05:00", "venue": "wheatley", "home": "Shiesty FC", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T19:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Good Vibrations", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-23", "kickoff_at": "2026-07-23T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Muchachas Salvajes", "status": "scheduled" },
-
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T18:00:00-05:00", "venue": "green", "home": "Shiesty FC", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T19:00:00-05:00", "venue": "green", "home": "Melias Squad", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Carli Lloyds", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Lower 90s Kids", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T19:00:00-05:00", "venue": "wheatley", "home": "Too Easy FC", "away": "Muchachas Salvajes", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-30", "kickoff_at": "2026-07-30T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Good Vibrations", "status": "scheduled" },
-
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T18:00:00-05:00", "venue": "green", "home": "Good Vibrations", "away": "Lower 90s Kids", "status": "scheduled" },
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T19:00:00-05:00", "venue": "green", "home": "Melias Squad", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T20:00:00-05:00", "venue": "green", "home": "Grey Iguanas", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T18:00:00-05:00", "venue": "wheatley", "home": "Carli Lloyds", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T19:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Too Easy FC", "status": "scheduled" },
-        { "mw": 11, "date": "2026-08-06", "kickoff_at": "2026-08-06T20:00:00-05:00", "venue": "wheatley", "home": "Muchachas Salvajes", "away": "Habibi FC", "status": "scheduled" },
-
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T18:00:00-05:00", "venue": "green", "home": "Melias Squad", "away": "Muchachas Salvajes", "status": "scheduled" },
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T19:00:00-05:00", "venue": "green", "home": "Carli Lloyds", "away": "Bad Touch", "status": "scheduled" },
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T20:00:00-05:00", "venue": "green", "home": "Boca Seniors", "away": "Good Vibrations", "status": "scheduled" },
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T19:00:00-05:00", "venue": "wheatley", "home": "Too Easy FC", "away": "Lower 90s Kids", "status": "scheduled" },
-        { "mw": 12, "date": "2026-08-13", "kickoff_at": "2026-08-13T20:00:00-05:00", "venue": "wheatley", "home": "Grey Iguanas", "away": "Habibi FC", "status": "scheduled" },
-
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T18:00:00-05:00", "venue": "green", "home": "Carli Lloyds", "away": "Muchachas Salvajes", "status": "scheduled" },
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T19:00:00-05:00", "venue": "green", "home": "Grey Iguanas", "away": "Shiesty FC", "status": "scheduled" },
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T20:00:00-05:00", "venue": "green", "home": "Melias Squad", "away": "Good Vibrations", "status": "scheduled" },
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T18:00:00-05:00", "venue": "wheatley", "home": "Junk Drawer", "away": "Further Uptowners", "status": "scheduled" },
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T19:00:00-05:00", "venue": "wheatley", "home": "Too Easy FC", "away": "Habibi FC", "status": "scheduled" },
-        { "mw": 13, "date": "2026-08-20", "kickoff_at": "2026-08-20T20:00:00-05:00", "venue": "wheatley", "home": "Boca Seniors", "away": "Lower 90s Kids", "status": "scheduled" }
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T18:00:00-05:00",
+          "venue": "green",
+          "home": "Melias Squad",
+          "away": "Carli Lloyds",
+          "home_score": 2,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T19:00:00-05:00",
+          "venue": "green",
+          "home": "Further Uptowners",
+          "away": "Bad Touch",
+          "home_score": 10,
+          "away_score": 0,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T20:00:00-05:00",
+          "venue": "green",
+          "home": "Grey Iguanas",
+          "away": "Lower 90s Kids",
+          "status": "final",
+          "home_score": 3,
+          "away_score": 2
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T21:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Muchachas Salvajes",
+          "status": "final",
+          "home_score": 6,
+          "away_score": 3
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "St.Ann FC",
+          "away": "Shiesty FC",
+          "home_score": 4,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Habibi FC",
+          "home_score": 1,
+          "away_score": 0,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-28",
+          "kickoff_at": "2026-05-28T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Too Easy FC",
+          "away": "Good Vibrations",
+          "home_score": 4,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T18:00:00-05:00",
+          "venue": "green",
+          "home": "Muchachas Salvajes",
+          "away": "Good Vibrations",
+          "status": "final",
+          "home_score": 6,
+          "away_score": 3
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T19:00:00-05:00",
+          "venue": "green",
+          "home": "Carli Lloyds",
+          "away": "Lower 90s Kids",
+          "status": "final",
+          "home_score": 1,
+          "away_score": 6
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Shiesty FC",
+          "status": "final",
+          "home_score": 4,
+          "away_score": 3
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T21:00:00-05:00",
+          "venue": "green",
+          "home": "St.Ann FC",
+          "away": "Grey Iguanas",
+          "status": "final",
+          "home_score": 0,
+          "away_score": 5
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Bad Touch",
+          "home_score": 9,
+          "away_score": 2,
+          "status": "final",
+          "note": "Score NOT displayed on the schedule, but both teams' published standings count a 9-2 Junk Drawer win (Junk Drawer GF 10 GA 2 over 2 GP; Bad Touch GF 2 GA 19 over 2 GP). Inferred."
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Melias Squad",
+          "away": "Habibi FC",
+          "home_score": 6,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-06-04",
+          "kickoff_at": "2026-06-04T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Too Easy FC",
+          "away": "Further Uptowners",
+          "home_score": 3,
+          "away_score": 10,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T18:00:00-05:00",
+          "venue": "green",
+          "home": "Carli Lloyds",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T19:00:00-05:00",
+          "venue": "green",
+          "home": "Muchachas Salvajes",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T20:00:00-05:00",
+          "venue": "green",
+          "home": "Junk Drawer",
+          "away": "Grey Iguanas",
+          "status": "scheduled"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T21:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Melias Squad",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 3,
+          "date": "2026-06-11",
+          "kickoff_at": "2026-06-11T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Good Vibrations",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T18:00:00-05:00",
+          "venue": "green",
+          "home": "Too Easy FC",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T19:00:00-05:00",
+          "venue": "green",
+          "home": "Carli Lloyds",
+          "away": "Good Vibrations",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Muchachas Salvajes",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Melias Squad",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        },
+        {
+          "mw": 4,
+          "date": "2026-06-18",
+          "kickoff_at": "2026-06-18T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T18:00:00-05:00",
+          "venue": "green",
+          "home": "Good Vibrations",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T19:00:00-05:00",
+          "venue": "green",
+          "home": "Muchachas Salvajes",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T20:00:00-05:00",
+          "venue": "green",
+          "home": "Grey Iguanas",
+          "away": "Too Easy FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Lower 90s Kids",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Carli Lloyds",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-25",
+          "kickoff_at": "2026-06-25T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Boca Seniors",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T18:00:00-05:00",
+          "venue": "green",
+          "home": "Lower 90s Kids",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T19:00:00-05:00",
+          "venue": "green",
+          "home": "Good Vibrations",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T20:00:00-05:00",
+          "venue": "green",
+          "home": "Too Easy FC",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Melias Squad",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Muchachas Salvajes",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 6,
+          "date": "2026-07-02",
+          "kickoff_at": "2026-07-02T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Boca Seniors",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T18:00:00-05:00",
+          "venue": "green",
+          "home": "Junk Drawer",
+          "away": "Carli Lloyds",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T19:00:00-05:00",
+          "venue": "green",
+          "home": "Lower 90s Kids",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T20:00:00-05:00",
+          "venue": "green",
+          "home": "Too Easy FC",
+          "away": "Boca Seniors",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Habibi FC",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Melias Squad",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-07-09",
+          "kickoff_at": "2026-07-09T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Good Vibrations",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T18:00:00-05:00",
+          "venue": "green",
+          "home": "Habibi FC",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T19:00:00-05:00",
+          "venue": "green",
+          "home": "Too Easy FC",
+          "away": "Melias Squad",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Muchachas Salvajes",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Lower 90s Kids",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-07-16",
+          "kickoff_at": "2026-07-16T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Carli Lloyds",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T18:00:00-05:00",
+          "venue": "green",
+          "home": "Habibi FC",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T19:00:00-05:00",
+          "venue": "green",
+          "home": "Too Easy FC",
+          "away": "Carli Lloyds",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Melias Squad",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Shiesty FC",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Good Vibrations",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-23",
+          "kickoff_at": "2026-07-23T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Muchachas Salvajes",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T18:00:00-05:00",
+          "venue": "green",
+          "home": "Shiesty FC",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T19:00:00-05:00",
+          "venue": "green",
+          "home": "Melias Squad",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Carli Lloyds",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Too Easy FC",
+          "away": "Muchachas Salvajes",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-30",
+          "kickoff_at": "2026-07-30T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Good Vibrations",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T18:00:00-05:00",
+          "venue": "green",
+          "home": "Good Vibrations",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T19:00:00-05:00",
+          "venue": "green",
+          "home": "Melias Squad",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T20:00:00-05:00",
+          "venue": "green",
+          "home": "Grey Iguanas",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Carli Lloyds",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Too Easy FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-08-06",
+          "kickoff_at": "2026-08-06T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Muchachas Salvajes",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T18:00:00-05:00",
+          "venue": "green",
+          "home": "Melias Squad",
+          "away": "Muchachas Salvajes",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T19:00:00-05:00",
+          "venue": "green",
+          "home": "Carli Lloyds",
+          "away": "Bad Touch",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T20:00:00-05:00",
+          "venue": "green",
+          "home": "Boca Seniors",
+          "away": "Good Vibrations",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Too Easy FC",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-08-13",
+          "kickoff_at": "2026-08-13T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Grey Iguanas",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T18:00:00-05:00",
+          "venue": "green",
+          "home": "Carli Lloyds",
+          "away": "Muchachas Salvajes",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T19:00:00-05:00",
+          "venue": "green",
+          "home": "Grey Iguanas",
+          "away": "Shiesty FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T20:00:00-05:00",
+          "venue": "green",
+          "home": "Melias Squad",
+          "away": "Good Vibrations",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T18:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Junk Drawer",
+          "away": "Further Uptowners",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T19:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Too Easy FC",
+          "away": "Habibi FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 13,
+          "date": "2026-08-20",
+          "kickoff_at": "2026-08-20T20:00:00-05:00",
+          "venue": "wheatley",
+          "home": "Boca Seniors",
+          "away": "Lower 90s Kids",
+          "status": "scheduled"
+        }
       ]
     },
     {
@@ -203,82 +1288,612 @@
       "default_venue": null,
       "venue_note": "The site shows no field names for this league; venue left null on all matches.",
       "teams": [
-        "Nolatinos", "Krizevici FC", "We Dhem Boys", "Redeem Team",
-        "Krewe De Brew", "Zesty Creoles", "Martin Win Cellar", "Rougaroux FC",
-        "Loyola FC", "Real Metairie", "Westbank FC"
+        "Nolatinos",
+        "Krizevici FC",
+        "We Dhem Boys",
+        "Redeem Team",
+        "Krewe De Brew",
+        "Zesty Creoles",
+        "Martin Win Cellar",
+        "Rougaroux FC",
+        "Loyola FC",
+        "Real Metairie",
+        "Westbank FC"
       ],
       "matches": [
-        { "mw": 1, "date": "2026-05-06", "kickoff_at": "2026-05-06T18:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "Martin Win Cellar", "home_score": 0, "away_score": 5, "status": "final" },
-        { "mw": 1, "date": "2026-05-06", "kickoff_at": "2026-05-06T19:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "We Dhem Boys", "status": "postponed", "note": "No score; site row carries a stray '(Championship)' label. Standings GP confirm not counted." },
-        { "mw": 1, "date": "2026-05-06", "kickoff_at": "2026-05-06T20:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Nolatinos", "status": "postponed", "note": "No score posted; standings GP confirm not counted." },
-        { "mw": 1, "date": "2026-05-06", "kickoff_at": "2026-05-06T21:00:00-05:00", "venue": null, "home": "Westbank FC", "away": "Rougaroux FC", "home_score": 5, "away_score": 0, "status": "final", "note": "Site schedule shows Westbank 5-0; Rougaroux's published standings count the loss, but Westbank's published row (GP 3, W 0) excludes the win — the site is internally inconsistent. Seeded as shown on the schedule, so our computed table gives Westbank +3 pts vs the site's." },
-        { "mw": 1, "date": "2026-05-06", "kickoff_at": "2026-05-06T22:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Loyola FC", "status": "postponed", "note": "No score posted; standings GP confirm not counted." },
-
-        { "mw": 2, "date": "2026-05-13", "kickoff_at": "2026-05-13T18:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Martin Win Cellar", "home_score": 2, "away_score": 1, "status": "final" },
-        { "mw": 2, "date": "2026-05-13", "kickoff_at": "2026-05-13T19:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "We Dhem Boys", "home_score": 1, "away_score": 3, "status": "final" },
-        { "mw": 2, "date": "2026-05-13", "kickoff_at": "2026-05-13T20:00:00-05:00", "venue": null, "home": "Loyola FC", "away": "Krizevici FC", "home_score": 1, "away_score": 3, "status": "final" },
-        { "mw": 2, "date": "2026-05-13", "kickoff_at": "2026-05-13T21:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Rougaroux FC", "home_score": 1, "away_score": 5, "status": "final" },
-        { "mw": 2, "date": "2026-05-13", "kickoff_at": "2026-05-13T22:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "Westbank FC", "home_score": 2, "away_score": 1, "status": "final" },
-
-        { "mw": 3, "date": "2026-05-20", "kickoff_at": "2026-05-20T18:00:00-05:00", "venue": null, "home": "Loyola FC", "away": "Zesty Creoles", "home_score": 2, "away_score": 3, "status": "final" },
-        { "mw": 3, "date": "2026-05-20", "kickoff_at": "2026-05-20T19:00:00-05:00", "venue": null, "home": "Westbank FC", "away": "Martin Win Cellar", "home_score": 2, "away_score": 4, "status": "final" },
-        { "mw": 3, "date": "2026-05-20", "kickoff_at": "2026-05-20T20:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "We Dhem Boys", "home_score": 2, "away_score": 1, "status": "final" },
-        { "mw": 3, "date": "2026-05-20", "kickoff_at": "2026-05-20T21:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Redeem Team", "home_score": 3, "away_score": 7, "status": "final" },
-        { "mw": 3, "date": "2026-05-20", "kickoff_at": "2026-05-20T22:00:00-05:00", "venue": null, "home": "Rougaroux FC", "away": "Krewe De Brew", "home_score": 1, "away_score": 2, "status": "final" },
-
-        { "mw": 4, "date": "2026-05-27", "kickoff_at": "2026-05-27T18:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "Zesty Creoles", "home_score": 8, "away_score": 11, "status": "final" },
-        { "mw": 4, "date": "2026-05-27", "kickoff_at": "2026-05-27T19:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "We Dhem Boys", "home_score": 2, "away_score": 10, "status": "final" },
-        { "mw": 4, "date": "2026-05-27", "kickoff_at": "2026-05-27T20:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "Rougaroux FC", "home_score": 4, "away_score": 1, "status": "final" },
-        { "mw": 4, "date": "2026-05-27", "kickoff_at": "2026-05-27T21:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Westbank FC", "home_score": 7, "away_score": 3, "status": "final" },
-        { "mw": 4, "date": "2026-05-27", "kickoff_at": "2026-05-27T22:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "Loyola FC", "home_score": 3, "away_score": 3, "status": "final" },
-
-        { "mw": 5, "date": "2026-06-03", "kickoff_at": "2026-06-03T18:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "Redeem Team", "home_score": 5, "away_score": 7, "status": "final" },
-        { "mw": 5, "date": "2026-06-03", "kickoff_at": "2026-06-03T19:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "Rougaroux FC", "home_score": 5, "away_score": 8, "status": "final" },
-        { "mw": 5, "date": "2026-06-03", "kickoff_at": "2026-06-03T20:00:00-05:00", "venue": null, "home": "We Dhem Boys", "away": "Loyola FC", "home_score": 4, "away_score": 4, "status": "final" },
-        { "mw": 5, "date": "2026-06-03", "kickoff_at": "2026-06-03T21:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Nolatinos", "home_score": 5, "away_score": 3, "status": "final" },
-        { "mw": 5, "date": "2026-06-03", "kickoff_at": "2026-06-03T22:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "Real Metairie", "home_score": 7, "away_score": 3, "status": "final" },
-
-        { "mw": 6, "date": "2026-06-10", "kickoff_at": "2026-06-10T18:00:00-05:00", "venue": null, "home": "Westbank FC", "away": "Zesty Creoles", "status": "scheduled", "note": "Played yesterday (2026-06-10); no result on the site yet." },
-        { "mw": 6, "date": "2026-06-10", "kickoff_at": "2026-06-10T19:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "Krewe De Brew", "status": "scheduled", "note": "Played yesterday (2026-06-10); no result on the site yet." },
-        { "mw": 6, "date": "2026-06-10", "kickoff_at": "2026-06-10T20:00:00-05:00", "venue": null, "home": "Rougaroux FC", "away": "Krizevici FC", "status": "scheduled", "note": "Played yesterday (2026-06-10); no result on the site yet." },
-        { "mw": 6, "date": "2026-06-10", "kickoff_at": "2026-06-10T21:00:00-05:00", "venue": null, "home": "We Dhem Boys", "away": "Redeem Team", "status": "scheduled", "note": "Played yesterday (2026-06-10); no result on the site yet." },
-        { "mw": 6, "date": "2026-06-10", "kickoff_at": "2026-06-10T22:00:00-05:00", "venue": null, "home": "Loyola FC", "away": "Nolatinos", "status": "scheduled", "note": "Played yesterday (2026-06-10); no result on the site yet." },
-
-        { "mw": 7, "date": "2026-06-17", "kickoff_at": "2026-06-17T18:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "Nolatinos", "status": "scheduled" },
-        { "mw": 7, "date": "2026-06-17", "kickoff_at": "2026-06-17T19:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Westbank FC", "status": "scheduled" },
-        { "mw": 7, "date": "2026-06-17", "kickoff_at": "2026-06-17T20:00:00-05:00", "venue": null, "home": "Rougaroux FC", "away": "We Dhem Boys", "status": "scheduled" },
-        { "mw": 7, "date": "2026-06-17", "kickoff_at": "2026-06-17T21:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "Redeem Team", "status": "scheduled" },
-        { "mw": 7, "date": "2026-06-17", "kickoff_at": "2026-06-17T22:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Loyola FC", "status": "scheduled" },
-
-        { "mw": 8, "date": "2026-06-24", "kickoff_at": "2026-06-24T18:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "We Dhem Boys", "status": "scheduled" },
-        { "mw": 8, "date": "2026-06-24", "kickoff_at": "2026-06-24T19:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "Martin Win Cellar", "status": "scheduled" },
-        { "mw": 8, "date": "2026-06-24", "kickoff_at": "2026-06-24T20:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "Westbank FC", "status": "scheduled" },
-        { "mw": 8, "date": "2026-06-24", "kickoff_at": "2026-06-24T21:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Real Metairie", "status": "scheduled" },
-        { "mw": 8, "date": "2026-06-24", "kickoff_at": "2026-06-24T22:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Rougaroux FC", "status": "scheduled" },
-
-        { "mw": 9, "date": "2026-07-01", "kickoff_at": "2026-07-01T18:00:00-05:00", "venue": null, "home": "Rougaroux FC", "away": "Zesty Creoles", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-01", "kickoff_at": "2026-07-01T19:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "Loyola FC", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-01", "kickoff_at": "2026-07-01T20:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "We Dhem Boys", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-01", "kickoff_at": "2026-07-01T21:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "Krizevici FC", "status": "scheduled" },
-        { "mw": 9, "date": "2026-07-01", "kickoff_at": "2026-07-01T22:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Westbank FC", "status": "scheduled" },
-
-        { "mw": 10, "date": "2026-07-08", "kickoff_at": "2026-07-08T18:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "We Dhem Boys", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-08", "kickoff_at": "2026-07-08T19:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Westbank FC", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-08", "kickoff_at": "2026-07-08T20:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "Real Metairie", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-08", "kickoff_at": "2026-07-08T21:00:00-05:00", "venue": null, "home": "Krizevici FC", "away": "Krewe De Brew", "status": "scheduled" },
-        { "mw": 10, "date": "2026-07-08", "kickoff_at": "2026-07-08T22:00:00-05:00", "venue": null, "home": "Loyola FC", "away": "Rougaroux FC", "status": "scheduled" },
-
-        { "mw": 11, "date": "2026-07-15", "kickoff_at": "2026-07-15T18:00:00-05:00", "venue": null, "home": "Krewe De Brew", "away": "Zesty Creoles", "status": "scheduled" },
-        { "mw": 11, "date": "2026-07-15", "kickoff_at": "2026-07-15T19:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Loyola FC", "status": "scheduled" },
-        { "mw": 11, "date": "2026-07-15", "kickoff_at": "2026-07-15T20:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Nolatinos", "status": "scheduled" },
-        { "mw": 11, "date": "2026-07-15", "kickoff_at": "2026-07-15T21:00:00-05:00", "venue": null, "home": "Martin Win Cellar", "away": "Krizevici FC", "status": "scheduled" },
-        { "mw": 11, "date": "2026-07-15", "kickoff_at": "2026-07-15T22:00:00-05:00", "venue": null, "home": "Westbank FC", "away": "We Dhem Boys", "status": "scheduled" },
-
-        { "mw": 12, "date": "2026-07-22", "kickoff_at": "2026-07-22T18:00:00-05:00", "venue": null, "home": "Zesty Creoles", "away": "Rougaroux FC", "status": "scheduled" },
-        { "mw": 12, "date": "2026-07-22", "kickoff_at": "2026-07-22T19:00:00-05:00", "venue": null, "home": "Loyola FC", "away": "Westbank FC", "status": "scheduled" },
-        { "mw": 12, "date": "2026-07-22", "kickoff_at": "2026-07-22T20:00:00-05:00", "venue": null, "home": "Nolatinos", "away": "Krizevici FC", "status": "scheduled" },
-        { "mw": 12, "date": "2026-07-22", "kickoff_at": "2026-07-22T21:00:00-05:00", "venue": null, "home": "Real Metairie", "away": "Martin Win Cellar", "status": "scheduled" },
-        { "mw": 12, "date": "2026-07-22", "kickoff_at": "2026-07-22T22:00:00-05:00", "venue": null, "home": "Redeem Team", "away": "Krewe De Brew", "status": "scheduled" }
+        {
+          "mw": 1,
+          "date": "2026-05-06",
+          "kickoff_at": "2026-05-06T18:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "Martin Win Cellar",
+          "home_score": 0,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-06",
+          "kickoff_at": "2026-05-06T19:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "We Dhem Boys",
+          "status": "postponed",
+          "note": "No score; site row carries a stray '(Championship)' label. Standings GP confirm not counted."
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-06",
+          "kickoff_at": "2026-05-06T20:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Nolatinos",
+          "status": "postponed",
+          "note": "No score posted; standings GP confirm not counted."
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-06",
+          "kickoff_at": "2026-05-06T21:00:00-05:00",
+          "venue": null,
+          "home": "Westbank FC",
+          "away": "Rougaroux FC",
+          "home_score": 5,
+          "away_score": 0,
+          "status": "final",
+          "note": "Site schedule shows Westbank 5-0; Rougaroux's published standings count the loss, but Westbank's published row (GP 3, W 0) excludes the win — the site is internally inconsistent. Seeded as shown on the schedule, so our computed table gives Westbank +3 pts vs the site's."
+        },
+        {
+          "mw": 1,
+          "date": "2026-05-06",
+          "kickoff_at": "2026-05-06T22:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Loyola FC",
+          "status": "postponed",
+          "note": "No score posted; standings GP confirm not counted."
+        },
+        {
+          "mw": 2,
+          "date": "2026-05-13",
+          "kickoff_at": "2026-05-13T18:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Martin Win Cellar",
+          "home_score": 2,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-05-13",
+          "kickoff_at": "2026-05-13T19:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "We Dhem Boys",
+          "home_score": 1,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-05-13",
+          "kickoff_at": "2026-05-13T20:00:00-05:00",
+          "venue": null,
+          "home": "Loyola FC",
+          "away": "Krizevici FC",
+          "home_score": 1,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-05-13",
+          "kickoff_at": "2026-05-13T21:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Rougaroux FC",
+          "home_score": 1,
+          "away_score": 5,
+          "status": "final"
+        },
+        {
+          "mw": 2,
+          "date": "2026-05-13",
+          "kickoff_at": "2026-05-13T22:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "Westbank FC",
+          "home_score": 2,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-05-20",
+          "kickoff_at": "2026-05-20T18:00:00-05:00",
+          "venue": null,
+          "home": "Loyola FC",
+          "away": "Zesty Creoles",
+          "home_score": 2,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-05-20",
+          "kickoff_at": "2026-05-20T19:00:00-05:00",
+          "venue": null,
+          "home": "Westbank FC",
+          "away": "Martin Win Cellar",
+          "home_score": 2,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-05-20",
+          "kickoff_at": "2026-05-20T20:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "We Dhem Boys",
+          "home_score": 2,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-05-20",
+          "kickoff_at": "2026-05-20T21:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Redeem Team",
+          "home_score": 3,
+          "away_score": 7,
+          "status": "final"
+        },
+        {
+          "mw": 3,
+          "date": "2026-05-20",
+          "kickoff_at": "2026-05-20T22:00:00-05:00",
+          "venue": null,
+          "home": "Rougaroux FC",
+          "away": "Krewe De Brew",
+          "home_score": 1,
+          "away_score": 2,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-27",
+          "kickoff_at": "2026-05-27T18:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "Zesty Creoles",
+          "home_score": 8,
+          "away_score": 11,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-27",
+          "kickoff_at": "2026-05-27T19:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "We Dhem Boys",
+          "home_score": 2,
+          "away_score": 10,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-27",
+          "kickoff_at": "2026-05-27T20:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "Rougaroux FC",
+          "home_score": 4,
+          "away_score": 1,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-27",
+          "kickoff_at": "2026-05-27T21:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Westbank FC",
+          "home_score": 7,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 4,
+          "date": "2026-05-27",
+          "kickoff_at": "2026-05-27T22:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "Loyola FC",
+          "home_score": 3,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-03",
+          "kickoff_at": "2026-06-03T18:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "Redeem Team",
+          "home_score": 5,
+          "away_score": 7,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-03",
+          "kickoff_at": "2026-06-03T19:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "Rougaroux FC",
+          "home_score": 5,
+          "away_score": 8,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-03",
+          "kickoff_at": "2026-06-03T20:00:00-05:00",
+          "venue": null,
+          "home": "We Dhem Boys",
+          "away": "Loyola FC",
+          "home_score": 4,
+          "away_score": 4,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-03",
+          "kickoff_at": "2026-06-03T21:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Nolatinos",
+          "home_score": 5,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 5,
+          "date": "2026-06-03",
+          "kickoff_at": "2026-06-03T22:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "Real Metairie",
+          "home_score": 7,
+          "away_score": 3,
+          "status": "final"
+        },
+        {
+          "mw": 6,
+          "date": "2026-06-10",
+          "kickoff_at": "2026-06-10T18:00:00-05:00",
+          "venue": null,
+          "home": "Westbank FC",
+          "away": "Zesty Creoles",
+          "status": "scheduled",
+          "note": "Played yesterday (2026-06-10); no result on the site yet."
+        },
+        {
+          "mw": 6,
+          "date": "2026-06-10",
+          "kickoff_at": "2026-06-10T19:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "Krewe De Brew",
+          "status": "scheduled",
+          "note": "Played yesterday (2026-06-10); no result on the site yet."
+        },
+        {
+          "mw": 6,
+          "date": "2026-06-10",
+          "kickoff_at": "2026-06-10T20:00:00-05:00",
+          "venue": null,
+          "home": "Rougaroux FC",
+          "away": "Krizevici FC",
+          "status": "scheduled",
+          "note": "Played yesterday (2026-06-10); no result on the site yet."
+        },
+        {
+          "mw": 6,
+          "date": "2026-06-10",
+          "kickoff_at": "2026-06-10T21:00:00-05:00",
+          "venue": null,
+          "home": "We Dhem Boys",
+          "away": "Redeem Team",
+          "status": "scheduled",
+          "note": "Played yesterday (2026-06-10); no result on the site yet."
+        },
+        {
+          "mw": 6,
+          "date": "2026-06-10",
+          "kickoff_at": "2026-06-10T22:00:00-05:00",
+          "venue": null,
+          "home": "Loyola FC",
+          "away": "Nolatinos",
+          "status": "scheduled",
+          "note": "Played yesterday (2026-06-10); no result on the site yet."
+        },
+        {
+          "mw": 7,
+          "date": "2026-06-17",
+          "kickoff_at": "2026-06-17T18:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "Nolatinos",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-06-17",
+          "kickoff_at": "2026-06-17T19:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Westbank FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-06-17",
+          "kickoff_at": "2026-06-17T20:00:00-05:00",
+          "venue": null,
+          "home": "Rougaroux FC",
+          "away": "We Dhem Boys",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-06-17",
+          "kickoff_at": "2026-06-17T21:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "Redeem Team",
+          "status": "scheduled"
+        },
+        {
+          "mw": 7,
+          "date": "2026-06-17",
+          "kickoff_at": "2026-06-17T22:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Loyola FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-06-24",
+          "kickoff_at": "2026-06-24T18:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "We Dhem Boys",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-06-24",
+          "kickoff_at": "2026-06-24T19:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "Martin Win Cellar",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-06-24",
+          "kickoff_at": "2026-06-24T20:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "Westbank FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-06-24",
+          "kickoff_at": "2026-06-24T21:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Real Metairie",
+          "status": "scheduled"
+        },
+        {
+          "mw": 8,
+          "date": "2026-06-24",
+          "kickoff_at": "2026-06-24T22:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Rougaroux FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-01",
+          "kickoff_at": "2026-07-01T18:00:00-05:00",
+          "venue": null,
+          "home": "Rougaroux FC",
+          "away": "Zesty Creoles",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-01",
+          "kickoff_at": "2026-07-01T19:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "Loyola FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-01",
+          "kickoff_at": "2026-07-01T20:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "We Dhem Boys",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-01",
+          "kickoff_at": "2026-07-01T21:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "Krizevici FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 9,
+          "date": "2026-07-01",
+          "kickoff_at": "2026-07-01T22:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Westbank FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-08",
+          "kickoff_at": "2026-07-08T18:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "We Dhem Boys",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-08",
+          "kickoff_at": "2026-07-08T19:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Westbank FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-08",
+          "kickoff_at": "2026-07-08T20:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "Real Metairie",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-08",
+          "kickoff_at": "2026-07-08T21:00:00-05:00",
+          "venue": null,
+          "home": "Krizevici FC",
+          "away": "Krewe De Brew",
+          "status": "scheduled"
+        },
+        {
+          "mw": 10,
+          "date": "2026-07-08",
+          "kickoff_at": "2026-07-08T22:00:00-05:00",
+          "venue": null,
+          "home": "Loyola FC",
+          "away": "Rougaroux FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-07-15",
+          "kickoff_at": "2026-07-15T18:00:00-05:00",
+          "venue": null,
+          "home": "Krewe De Brew",
+          "away": "Zesty Creoles",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-07-15",
+          "kickoff_at": "2026-07-15T19:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Loyola FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-07-15",
+          "kickoff_at": "2026-07-15T20:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Nolatinos",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-07-15",
+          "kickoff_at": "2026-07-15T21:00:00-05:00",
+          "venue": null,
+          "home": "Martin Win Cellar",
+          "away": "Krizevici FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 11,
+          "date": "2026-07-15",
+          "kickoff_at": "2026-07-15T22:00:00-05:00",
+          "venue": null,
+          "home": "Westbank FC",
+          "away": "We Dhem Boys",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-07-22",
+          "kickoff_at": "2026-07-22T18:00:00-05:00",
+          "venue": null,
+          "home": "Zesty Creoles",
+          "away": "Rougaroux FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-07-22",
+          "kickoff_at": "2026-07-22T19:00:00-05:00",
+          "venue": null,
+          "home": "Loyola FC",
+          "away": "Westbank FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-07-22",
+          "kickoff_at": "2026-07-22T20:00:00-05:00",
+          "venue": null,
+          "home": "Nolatinos",
+          "away": "Krizevici FC",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-07-22",
+          "kickoff_at": "2026-07-22T21:00:00-05:00",
+          "venue": null,
+          "home": "Real Metairie",
+          "away": "Martin Win Cellar",
+          "status": "scheduled"
+        },
+        {
+          "mw": 12,
+          "date": "2026-07-22",
+          "kickoff_at": "2026-07-22T22:00:00-05:00",
+          "venue": null,
+          "home": "Redeem Team",
+          "away": "Krewe De Brew",
+          "status": "scheduled"
+        }
       ],
       "playoffs_note": "July 29 quarterfinals, Aug 5 semifinals, Aug 12 championship exist on the site with TBD pairings; excluded because matches.home_team_id/away_team_id are NOT NULL."
     }
@@ -293,6 +1908,9 @@
     "Thursday 6/4 Junk Drawer 9-2 Bad Touch: score absent from the schedule display but corroborated independently by both teams' standings rows. Seeded as final, flagged.",
     "Two seasons run concurrently: Spring 2026 (Friday Over 40, Wednesday Competitive III) and Summer 2026 (Thursday Coed Over 30). Both marked is_current=true; the brief assumed a single 'Spring 2026' season — flagged for the seed.",
     "Friday venue 'Green' = SJ Green Charter School. Thursday uses Green + Wheatley. Wednesday's field is not shown on the site (10pm slots suggest a lit stadium; left null rather than guessed).",
-    "Friday 'Over 40' reigning champions per site: Swamp Chickens. Thursday: Grey Iguanas / Lower 90's Kids. Wednesday (Competitive III): Krizevici FC. Not part of the schema; recorded here for branding/copy use."
+    "Friday 'Over 40' reigning champions per site: Swamp Chickens. Thursday: Grey Iguanas / Lower 90's Kids. Wednesday (Competitive III): Krizevici FC. Not part of the schema; recorded here for branding/copy use.",
+    "Refresh 2026-06-11 evening: 11 newly-final results applied (5 Friday incl. both ‘postponed’ MW8 games, 6 Thursday — all six previously-postponed games were in fact played late). Lesson: ‘no score + standings exclude it’ can mean late entry, not postponement.",
+    "Friday Jun 5 Friedman 1-4 Charleville: absent from the schedule display but corroborated by both standings rows (Friedman GP9 GF13 GA43; Charleville GP9 W5 GF26 GA20). Inferred, same pattern as the Thursday Junk Drawer case.",
+    "Post-refresh exceptions vs site tables: Dareelis Nola GA computed 31 vs site 32 (legacy off-by-one); Further Uptowners GA computed 3 vs site 0; Wednesday Krewe De Brew phantom win and Westbank May 6 inconsistency unchanged."
   ]
 }
