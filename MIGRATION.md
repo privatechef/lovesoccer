@@ -84,7 +84,7 @@ The product is a platform many associations run on, each isolated. Planned in no
 - `auth.users` is Supabase-managed. Mirror into `public.profiles` via a trigger on insert.
 - `profiles.id == auth.users.id`. The app never again references a string username for authz; it uses `auth.uid()`.
 - `dob` lives on `profiles` because **age is a real competition rule** (the flagship division is Over-40). Eligibility checks read it.
-- **Profiles are global** (one identity across associations). Tenant belonging lives in `association_members` (§4). Single domain, so one session cookie spans the whole app; redirect allowlist is `https://lovesoccer.app/**` (§2a).
+- **Profiles are global** (one identity across associations). Tenant belonging lives in `association_members` (§4). **The full entrance doctrine — one door at `/login`, magic-link-only, progressive profiling, `default_association` landing, and the join pipeline (request → approve → free agent → team) — is specified in `IDENTITY.md` (milestone-2 scope).** Single domain, so one session cookie spans the whole app; redirect allowlist is `https://lovesoccer.app/**` (§2a).
 
 ```sql
 create table profiles (
@@ -499,7 +499,7 @@ create table notifications (
 ## 9. Port order (milestones)
 
 1. **Foundation + tenancy** — path-based association resolution (`app/[assoc]` dynamic segment, slug→association), single-domain magic-link auth (Site URL `lovesoccer.app`, redirect allowlist `lovesoccer.app/**`), a minimal `lovesoccer.app/` homepage placeholder, `profiles` trigger + `association_members`, `is_member_of` RLS helper, typed Supabase helpers, base layout + per-association branding. No features.
-2. **Vertical slice (the thesis test)** — one league, one fixture (with a venue), a player RSVP that persists, visible to a manager on a second login, with one SMS/email firing. *Nothing else until this round-trips.*
+2. **Vertical slice (the thesis test)** — one league, one fixture (with a venue), a player RSVP that persists, visible to a manager on a second login, with one SMS/email firing. *Nothing else until this round-trips.* **Auth/identity work in this milestone follows `IDENTITY.md` (one door, progressive profile, default-association landing).**
 3. **Public projections** — Table, Fixtures, Team page, Club page, and the **match page with venue + Directions** (read-only; map directly to existing components).
 4. **Match center + live ref console** — `match_events` writes; result submit/confirm/dispute.
 5. **Claims + association console** — file claim → approve via RPC → role granted; competing-claim auto-decline.
