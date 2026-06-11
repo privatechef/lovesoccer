@@ -128,7 +128,24 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
           }}
         >
           {user ? (
-            <>Signed in · {user.email}</>
+            <span className="flex items-center" style={{ gap: 12 }}>
+              <Link href="/account" className="ccs-tap" style={{ color: C.inkSoft, textDecoration: "none" }}>
+                Signed in · {user.email}
+              </Link>
+              <form action="/auth/signout" method="post" style={{ marginLeft: "auto" }}>
+                <button
+                  type="submit"
+                  className="ccs-tap"
+                  style={{
+                    background: "none", border: "none", cursor: "pointer", padding: 0,
+                    fontSize: 10.5, letterSpacing: 1, textTransform: "uppercase",
+                    color: C.inkFaint, fontFamily: F.body, fontWeight: 600,
+                  }}
+                >
+                  Sign out
+                </button>
+              </form>
+            </span>
           ) : (
             <Link href={`/login?next=/${association.slug}`} className="ccs-tap"
               style={{ color: C.inkSoft, textDecoration: "none" }}>
