@@ -16,6 +16,25 @@ export async function addPlayer(assoc: string, teamId: string, name: string): Pr
   return { ok: true };
 }
 
+// Milestone 5 — file a team_manager claim (RLS claim_insert; approval via RPC).
+export async function fileClaim(assoc: string, teamId: string, contact: string): Promise<Result> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "Sign in first" };
+  const { error } = await supabase.from("claims").insert({
+    claimant_id: user.id,
+    role: "team_manager",
+    scope_type: "team",
+    scope_id: teamId,
+    contact: contact.trim() || null,
+  });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/${assoc}/teams/${teamId}`);
+  return { ok: true };
+}
+
 export async function removePlayer(assoc: string, teamId: string, playerId: string): Promise<Result> {
   const supabase = await createClient();
   const { data, error } = await supabase

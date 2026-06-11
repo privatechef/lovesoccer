@@ -96,6 +96,60 @@ export type Database = {
         }
         Relationships: []
       }
+      claims: {
+        Row: {
+          claimant_id: string
+          contact: string | null
+          created_at: string
+          id: string
+          resolved_at: string | null
+          resolved_by: string | null
+          role: string
+          scope_id: string
+          scope_type: string
+          status: string
+        }
+        Insert: {
+          claimant_id: string
+          contact?: string | null
+          created_at?: string
+          id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          role: string
+          scope_id: string
+          scope_type: string
+          status?: string
+        }
+        Update: {
+          claimant_id?: string
+          contact?: string | null
+          created_at?: string
+          id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          role?: string
+          scope_id?: string
+          scope_type?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "claims_claimant_id_fkey"
+            columns: ["claimant_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "claims_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clubs: {
         Row: {
           association_id: string
@@ -537,27 +591,40 @@ export type Database = {
       }
       role_grants: {
         Row: {
+          granted_by: string | null
           id: string
+          rights: Json | null
           role: string
           scope_id: string
           scope_type: string
           user_id: string
         }
         Insert: {
+          granted_by?: string | null
           id?: string
+          rights?: Json | null
           role: string
           scope_id: string
           scope_type: string
           user_id: string
         }
         Update: {
+          granted_by?: string | null
           id?: string
+          rights?: Json | null
           role?: string
           scope_id?: string
           scope_type?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "role_grants_granted_by_fkey"
+            columns: ["granted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "role_grants_user_id_fkey"
             columns: ["user_id"]
@@ -780,19 +847,30 @@ export type Database = {
       }
     }
     Functions: {
+      approve_claim: { Args: { _claim_id: string }; Returns: undefined }
       approve_membership_request: {
         Args: { _request: string }
         Returns: undefined
       }
       can_confirm_result: { Args: { _match: string }; Returns: boolean }
       can_manage_league: { Args: { _league: string }; Returns: boolean }
+      can_resolve_claim: {
+        Args: { _sid: string; _stype: string }
+        Returns: boolean
+      }
       confirm_result: { Args: { _match: string }; Returns: undefined }
+      deputy_can: { Args: { _right: string }; Returns: boolean }
       dispute_result: { Args: { _match: string }; Returns: undefined }
       has_grant: {
         Args: { _role: string; _sid: string; _stype: string }
         Returns: boolean
       }
       is_match_referee: { Args: { _match: string }; Returns: boolean }
+      is_member_of: { Args: { _assoc: string }; Returns: boolean }
+      scope_association: {
+        Args: { _sid: string; _stype: string }
+        Returns: string
+      }
       submit_result: {
         Args: { _away: number; _home: number; _match: string }
         Returns: undefined

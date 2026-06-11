@@ -5,6 +5,7 @@ import { C, F } from "@/lib/design";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "../../shell";
 import { RosterManager } from "./roster-manager";
+import { ClaimTeam } from "./claim";
 
 const TZ = "America/Chicago";
 const fmtDate = (iso: string) =>
@@ -89,15 +90,29 @@ export default async function TeamPage({
 
   // manager? (cosmetic — RLS enforces)
   let canManage = false;
+  let offerClaim = false;
+  let hasPendingClaim = false;
   if (user) {
-    const { data: grants } = await supabase
-      .from("role_grants").select("role, scope_type, scope_id").eq("user_id", user.id);
+    const [{ data: grants }, { data: anyManager }, { data: myClaim }, { data: membership }] =
+      await Promise.all([
+        supabase.from("role_grants").select("role, scope_type, scope_id").eq("user_id", user.id),
+        supabase.from("role_grants").select("id").eq("role", "team_manager")
+          .eq("scope_type", "team").eq("scope_id", team.id).limit(1).maybeSingle(),
+        supabase.from("claims").select("id, status").eq("claimant_id", user.id)
+          .eq("scope_type", "team").eq("scope_id", team.id).eq("status", "pending").maybeSingle(),
+        supabase.from("association_members").select("user_id")
+          .eq("association_id", association.id).eq("user_id", user.id)
+          .eq("status", "active").maybeSingle(),
+      ]);
     canManage = (grants ?? []).some(
       (g) =>
         (g.role === "team_manager" && g.scope_type === "team" && g.scope_id === team.id) ||
         (g.role === "league_manager" && g.scope_type === "league" && g.scope_id === team.league.id) ||
         (g.role === "association_manager" && g.scope_type === "association" && g.scope_id === association.id)
     );
+    // milestone 5: claimable when the team has no manager and I'm a member without a pending claim
+    hasPendingClaim = !!myClaim;
+    offerClaim = !anyManager && !myClaim && !!membership && !canManage;
   }
 
   const eyebrow = {
@@ -138,6 +153,19 @@ export default async function TeamPage({
             </div>
           )}
         </div>
+
+        {/* milestone 5 — claim a manager-less team */}
+        {offerClaim && <ClaimTeam assoc={association.slug} teamId={team.id} teamName={team.name} />}
+        {hasPendingClaim && (
+          <div
+            style={{
+              marginTop: 18, border: `1px solid ${C.line}`, background: "#FAFAF7",
+              borderRadius: 14, padding: "12px 15px", fontSize: 12.5, color: C.inkSoft, lineHeight: 1.5,
+            }}
+          >
+            Claim filed — the association is reviewing it.
+          </div>
+        )}
 
         {/* next match */}
         {next && (

@@ -45,6 +45,7 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
   let isReferee = false;
   let pendingCount = 0;
   let unscoredCount = 0;
+  let claimsCount = 0;
   let myTeam: { id: string; name: string; leagueName: string } | null = null;
   let nextMatch:
     | {
@@ -144,14 +145,16 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
     }
 
     if (isManager) {
-      const [{ count: pc }, { count: uc }] = await Promise.all([
+      const [{ count: pc }, { count: uc }, { count: cc }] = await Promise.all([
         supabase.from("membership_requests").select("*", { count: "exact", head: true })
           .eq("association_id", association.id).eq("status", "pending"),
         supabase.from("matches").select("*", { count: "exact", head: true })
           .in("league_id", leagueIds).eq("status", "scheduled").lt("kickoff_at", nowIso),
+        supabase.from("claims").select("*", { count: "exact", head: true }).eq("status", "pending"),
       ]);
       pendingCount = pc ?? 0;
       unscoredCount = uc ?? 0;
+      claimsCount = cc ?? 0;
     }
   }
 
@@ -248,6 +251,15 @@ export default async function AssocHome({ params }: { params: Promise<{ assoc: s
               </div>
               <div style={{ ...rowValue, marginTop: 7, color: pendingCount > 0 ? C.accent : C.ink }}>
                 {pendingCount} pending
+              </div>
+            </Link>
+            <Link href={`/${association.slug}/admin/claims`} className="ccs-tap" style={rowBtn}>
+              <div className="flex items-center justify-between">
+                <span style={rowLabel}>Claims</span>
+                <ChevronRight size={15} color={C.inkFaint} />
+              </div>
+              <div style={{ ...rowValue, marginTop: 7, color: claimsCount > 0 ? C.accent : C.ink }}>
+                {claimsCount} pending
               </div>
             </Link>
             <Link href={`/${association.slug}/fixtures`} className="ccs-tap" style={rowBtn}>
